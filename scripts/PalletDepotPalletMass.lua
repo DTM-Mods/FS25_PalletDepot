@@ -1,6 +1,6 @@
--- Depot pallets keep their litres and a 400 kg total mass limit.
+-- Depot pallets keep their liters and a 400 kg total mass limit.
 -- Newly spawned sized pallets use our own models. Legacy product-model pallets retain their
--- original visual-capacity behaviour; our layered models use PalletDepotStack instead.
+-- original visual-capacity behavior; our layered models use PalletDepotStack instead.
 -- Capacity and weight markers are saved and sent before the game's fill-level join data.
 
 PalletDepotPalletMass = {}
@@ -8,7 +8,7 @@ PalletDepotPalletMass.MAX_MASS = 400            -- kg, like the NF Marsch goat m
 PalletDepotPalletMass.ATTR = "#palletDepotMaxMass"
 PalletDepotPalletMass.ATTR_CAPACITY = "#palletDepotCapacity"
 
--- The cap is on weight only, never on litres: with the game's trailer fill limit on, FillUnit stops filling once
+-- The cap is on weight only, never on liters: with the game's trailer fill limit on, FillUnit stops filling once
 -- maxComponentMass is reached (FillUnit.lua getFillUnitFreeCapacity / addFillUnitFillLevel) unless the fill unit has
 -- ignoreFillLimit. Vehicle:updateMass still clamps the weight.
 function PalletDepotPalletMass.ignoreFillLimit(vehicle)
@@ -152,7 +152,7 @@ function PalletDepotPalletMassEvent:writeStream(streamId, connection)
     streamWriteInt32(streamId, self.liters)
 end
 
--- --- join synchronisation (every vehicle writes one flag, so both sides stay in step) ------------------
+-- --- join synchronization (every vehicle writes one flag, so both sides stay in step) ------------------
 
 Vehicle.writeStream = Utils.appendedFunction(Vehicle.writeStream, function(vehicle, streamId, connection)
     if streamWriteBool(streamId, vehicle.palletDepotMaxMass ~= nil) then
@@ -199,7 +199,7 @@ Vehicle.saveToXMLFile = Utils.appendedFunction(Vehicle.saveToXMLFile, function(v
 end)
 
 -- FillUnit.onLoad runs after Vehicle:load has read <components maxMass> and before FillUnit.onPostLoad puts the
--- saved fill level back, so the capacity is there before the litres are
+-- saved fill level back, so the capacity is there before the liters are
 FillUnit.onLoad = Utils.appendedFunction(FillUnit.onLoad, function(vehicle, savegame)
     if savegame == nil or savegame.xmlFile == nil or savegame.xmlFile.handle == nil then
         return

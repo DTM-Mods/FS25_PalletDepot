@@ -56,7 +56,7 @@ WITH_OCCLUDER = False
 
 
 # --- materials --------------------------------------------------------------------------------------
-# name: (diffuse, normal, specular, buildingShader, tile size in metres or None for atlas materials)
+# name: (diffuse, normal, specular, buildingShader, tile size in meters or None for atlas materials)
 MATERIALS = {
     "depot_wall": ("depot_wall_diffuse", "depot_wall_normal", "depot_wall_specular", True, L.TILE["wall"]),
     "depot_roof": ("depot_roof_diffuse", "depot_roof_normal", "depot_roof_specular", True, L.TILE["roof"]),
@@ -228,7 +228,7 @@ class Mesh:
 
     def lathe(self, cx, cz, profile, mat, outdoor=True, segments=16):
         """Round body around the vertical axis at (cx, cz). profile: [(y, radius)] from the bottom up, closed
-        at the top. mat: a material, or a function (band index, segment centre angle) -> material."""
+        at the top. mat: a material, or a function (band index, segment center angle) -> material."""
         def at(r, y, a):
             return (cx + r * math.cos(a), y, cz + r * math.sin(a))
         for k, ((ya, ra), (yb, rb)) in enumerate(zip(profile, profile[1:])):
@@ -248,7 +248,7 @@ class Mesh:
             self.poly(top, mat(len(profile) - 1, 0.0) if callable(mat) else mat, (0, 1, 0), outdoor=outdoor)
 
     def wheel(self, cx, cy, cz, radius, width, tyre, hub, outdoor=False, segments=12):
-        """Wheel turning about the z axis: tyre tread and sidewalls, hub discs on both sides."""
+        """Wheel turning about the z axis: tire tread and sidewalls, hub discs on both sides."""
         w, hr = width / 2, radius * 0.55
         tmp = Mesh()
         tmp.lathe(0.0, 0.0, [(-w, 0.0), (-w, hr), (-w, radius), (w, radius), (w, hr), (w, 0.0)],
@@ -325,7 +325,7 @@ def attrs(obj, **kw):
 
 
 def box_shape(name, parent, center, size, **kw):
-    """Box shape centred on its own node (triggers, collisions)."""
+    """Box shape centered on its own node (triggers, collisions)."""
     m = Mesh()
     hx, hy, hz = (s / 2 for s in size)
     m.box((-hx, -hy, -hz), (hx, hy, hz), None, outdoor=False)
@@ -628,7 +628,7 @@ def build_doors(m, detail):
 def build_door_parts(parent):
     """Moving parts of the roller doors, opened by the placeable's animatedObjects (gen_placeables.py).
 
-    Per door a group at the bottom centre of the opening, on the wall's middle plane, with:
+    Per door a group at the bottom center of the opening, on the wall's middle plane, with:
       <name>Curtain  pivot at the top of the opening; scaled down in y, it rolls up into the coil box
       <name>Bar      bottom bar, rises with the curtain's lower edge
       <name>Col1..n  kinematic collision slices, each moves up until all stack above the opening
@@ -776,7 +776,7 @@ def leaning_pallet(m, x, wall_z, side, inside):
 
 
 def build_skip(m):
-    """Waste skip in the depot's accent colour, open at the top."""
+    """Waste skip in the depot's accent color, open at the top."""
     sx, sz = L.SKIP_POS
     yb, yt = 0.14, 1.4
 
@@ -940,7 +940,7 @@ def build_workbench(m):
               skip=("-y",))
         m.box((tx0 - 0.01, 1.05, zz - 0.02), (tx0, 1.1, zz + 0.02), steel, False, skip=("+x",))  # latches
     m.box(((tx0 + tx1) / 2 - 0.015, 1.17, tz0 + 0.09), ((tx0 + tx1) / 2 + 0.015, 1.19, tz1 - 0.09), black, False)
-    # tool board on the wall, grey with a dark frame, tools hanging on it
+    # tool board on the wall, gray with a dark frame, tools hanging on it
     b0, b1 = 1.08, 1.86
     m.box((x - 0.02, b0, z0), (x, b1, z1), P("doorFrame"), False, skip=("+x",))
     for ya, yb, za, zb in ((b0 - 0.03, b0, z0 - 0.03, z1 + 0.03), (b1, b1 + 0.03, z0 - 0.03, z1 + 0.03),
@@ -952,7 +952,7 @@ def build_workbench(m):
     hz = z0 + 0.2                                                                                  # hammer
     tool(1.3, 1.6, hz - 0.015, hz + 0.015, WOOD, 0.025)
     tool(1.6, 1.65, hz - 0.07, hz + 0.07, steel, 0.03)
-    for k, length in enumerate((0.18, 0.23, 0.28)):                                              # spanners
+    for k, length in enumerate((0.18, 0.23, 0.28)):                                              # wrenches
         wz = z0 + 0.42 + k * 0.08
         tool(1.72 - length, 1.72, wz - 0.012, wz + 0.012, steel, 0.008)
         tool(1.72, 1.76, wz - 0.022, wz + 0.022, steel, 0.008)

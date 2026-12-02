@@ -22,7 +22,7 @@ function setMass(node, mass) physicsMass[node] = mass end
 function getTerrainHeightAtWorldPos() return 0 end
 g_terrainNode = 1
 
--- fill types: massPerLiter as FillTypeDesc.lua stores it (xml kg per litre * 0.001 = tonnes)
+-- fill types: massPerLiter as FillTypeDesc.lua stores it (xml kg per liter * 0.001 = tonnes)
 FILLTYPE_KG_PER_LITER = {}
 g_fillTypeManager.getFillTypeByIndex = function(_, index)
     return {massPerLiter = (FILLTYPE_KG_PER_LITER[index] or 1) * 0.001}

@@ -90,7 +90,7 @@ function PalletDepotOptionsEvent:run(connection)
     end
 end
 
--- --- join synchronisation -------------------------------------------------------------------------------
+-- --- join synchronization -------------------------------------------------------------------------------
 
 function PalletDepotOptions.writeStream(productionPoint, streamId, connection)
     if connection:getIsServer() then

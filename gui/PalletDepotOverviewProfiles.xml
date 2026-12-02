@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <!-- Pallet Depot productions window: dark charcoal panels with the depot's green as the accent.
-     baseReference draws a solid colour block in its imageColor. -->
+     baseReference draws a solid color block in its imageColor. -->
 <GUIProfiles>
     <Presets>
         <Preset name="pdGreen" value="0.18 0.55 0.24 1"/>

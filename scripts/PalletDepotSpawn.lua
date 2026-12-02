@@ -4,7 +4,7 @@
 -- The player picks a product in stock, a pallet (the production's own pallet of that product, or our 1,000 L or
 -- 5,000 L version of it), the farm that gets the pallets, how many, and whether a last part-filled pallet takes the
 -- rest or only full pallets come out. The server checks the request, spawns the pallets one after another through the
--- building's own pallet spawner (PalletSpawner, base game) and moves the litres from the storage onto each pallet. Problems (no free space, pallet limit) and the
+-- building's own pallet spawner (PalletSpawner, base game) and moves the liters from the storage onto each pallet. Problems (no free space, pallet limit) and the
 -- result are reported to the player who asked.
 
 PalletDepotSpawn = {}

@@ -1,6 +1,6 @@
 """Shared layout of the Pallet Depot building.
 
-All values are in metres, in i3d coordinates of the placeable root:
+All values are in meters, in i3d coordinates of the placeable root:
 x runs along the long front wall, y is up, +z points out of the open loading front.
 The Blender model script, the i3d finishing step and the placeable XML generator all read this file,
 so geometry, triggers and XML nodes always agree.
@@ -22,13 +22,13 @@ PLINTH_Y = 0.5                     # concrete plinth height outside the walls
 
 FRAME_XS = [-15.0, -9.0, -3.0, 3.0, 9.0, 15.0]   # portal frames (6 m bays)
 COLUMN = 0.3                                     # column / rafter section
-COLUMN_INSET = WALL_THICK + COLUMN / 2           # column centre inside the wall line
+COLUMN_INSET = WALL_THICK + COLUMN / 2           # column center inside the wall line
 
 # open loading front between the two outer frames, fascia above it
 FRONT_OPEN_X = 9.0
 FRONT_OPEN_Y = 5.5
 
-# roller doors: (wall, centre along the wall, width, height)
+# roller doors: (wall, center along the wall, width, height)
 DOORS = [
     ("back", 0.0, 4.0, 4.5),
     ("left", 0.0, 4.0, 4.5),
@@ -45,7 +45,7 @@ def door_name(wall):
     return "door" + wall[0].upper() + wall[1:]
 
 
-# windows: (wall, centre along the wall, bottom y, width, height)
+# windows: (wall, center along the wall, bottom y, width, height)
 WINDOWS = [
     ("back", -12.0, 4.6, 3.0, 1.2), ("back", -6.0, 4.6, 3.0, 1.2),
     ("back", 6.0, 4.6, 3.0, 1.2), ("back", 12.0, 4.6, 3.0, 1.2),
@@ -54,7 +54,7 @@ WINDOWS = [
     ("right", -4.6, 2.0, 1.8, 1.2), ("right", 4.6, 2.0, 1.8, 1.2),
 ]
 
-ACCENT_BAND_Y = (6.45, 6.75)       # coloured band around the hall below the eaves
+ACCENT_BAND_Y = (6.45, 6.75)       # colored band around the hall below the eaves
 
 # --- canopy over the unload pad (cantilevered, no posts in the truck lane) ---------------------------
 CANOPY_X = (-9.0, 9.0)
@@ -86,7 +86,7 @@ SPAWN_LANE_ZS = [-(HALL_Z + 7.0), -(HALL_Z + 9.0)]
 SPAWN_LANE_HALF_WIDTH = 1.1
 SPAWN_STACK_Y = 1.5                # second spawn place per lane, 1.5 m up: pallets stack two high
 LOAD_MARKER_POS = (7.6, 0.0, (SPAWN_LANE_ZS[0] + SPAWN_LANE_ZS[1]) / 2)
-TRUCK_LANE_Z = -(HALL_Z + 13.0)    # centre of the truck lane behind the pickup lanes
+TRUCK_LANE_Z = -(HALL_Z + 13.0)    # center of the truck lane behind the pickup lanes
 
 # --- placement areas (building plus both aprons) ----------------------------------------------------
 AREA_X = (-16.0, 16.0)
@@ -146,7 +146,7 @@ EXTINGUISHER_XS = [-FRONT_OPEN_X, FRONT_OPEN_X]   # on the inner face of the fro
 def rack_slots():
     """Pallet places in fill order: bottom level first, front row before back row, left to right.
 
-    Returns a list of (x, y, z) positions of the bottom centre of each pallet.
+    Returns a list of (x, y, z) positions of the bottom center of each pallet.
     """
     slots = []
     for y in RACK_LEVELS_Y:
@@ -163,18 +163,18 @@ def rack_slots():
 # --- texture regions (u0, v0, u1, v1; v from the bottom) ---------------------------------------------
 # depot_paint atlas: flat painted / galvanised parts
 PAINT_SWATCHES = {
-    "frame":     (0.00, 0.75, 0.25, 1.00),   # dark grey structural steel
+    "frame":     (0.00, 0.75, 0.25, 1.00),   # dark gray structural steel
     "galv":      (0.25, 0.75, 0.50, 1.00),   # galvanised gutters, pipes, tie rods
     "rackPost":  (0.50, 0.75, 0.75, 1.00),   # blue rack uprights
     "rackBeam":  (0.75, 0.75, 1.00, 1.00),   # orange rack beams
-    "trim":      (0.00, 0.50, 0.25, 0.75),   # light grey flashing / trims
+    "trim":      (0.00, 0.50, 0.25, 0.75),   # light gray flashing / trims
     "doorFrame": (0.25, 0.50, 0.50, 0.75),   # door housings and guides
     "rubber":    (0.50, 0.50, 0.75, 0.75),   # black seals, bumpers
     "yellow":    (0.75, 0.50, 1.00, 0.75),   # safety yellow
     "red":       (0.00, 0.25, 0.25, 0.50),   # fire extinguishers and signs
     "white":     (0.25, 0.25, 0.50, 0.50),   # sign faces
 }
-# depot_brand atlas (one texture per building): sign face and accent colour
+# depot_brand atlas (one texture per building): sign face and accent color
 BRAND_SIGN = (0.0, 0.25, 1.0, 1.0)
 BRAND_ACCENT = (0.05, 0.04, 0.20, 0.20)
 # depot_stock atlas: pallet wood and goods variants
@@ -187,7 +187,7 @@ STOCK_REGIONS = {
 }
 STOCK_VARIANTS = ["boxes", "sacks", "crates", "wrapped"]
 
-# tiling sizes of the tiling materials (metres covered by one texture repeat)
+# tiling sizes of the tiling materials (meters covered by one texture repeat)
 TILE = {"wall": (2.0, 2.0), "roof": (2.0, 2.0), "concrete": (4.0, 4.0), "window": (1.0, 1.0)}
 
 BRANDS = {

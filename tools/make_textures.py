@@ -59,7 +59,7 @@ def to_img(a):
 
 
 def rgb(color, shade):
-    """Colour (r, g, b) scaled per pixel by shade (h x w array)."""
+    """Color (r, g, b) scaled per pixel by shade (h x w array)."""
     return np.dstack([shade * c for c in color])
 
 
@@ -89,7 +89,7 @@ def font(px):
 
 
 def draw_text_fit(img, box, text, color, squeeze=1.0, fill=0.62):
-    """Centre text in box; squeeze < 1 narrows the glyphs (pre-distortion for stretched UVs)."""
+    """Center text in box; squeeze < 1 narrows the glyphs (pre-distortion for stretched UVs)."""
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
     size = int(bh * fill / 0.73)
@@ -187,7 +187,7 @@ def tex_window():
     return to_img(diffuse), normal_from_height(hgt, 6), gloss(np.where(frame, 0.5, 0.92), None, np.where(frame, 0.6, 0.0))
 
 
-PAINT = {   # colour, smoothness, metalness
+PAINT = {   # color, smoothness, metalness
     "frame": ((60, 64, 68), 0.35, 0.0),
     "galv": ((168, 172, 174), 0.5, 0.8),
     "rackPost": ((28, 78, 158), 0.45, 0.0),

@@ -24,9 +24,9 @@ end
 
 local function assertLayers(v, size, count)
     local model = PALLET_MODELS[size]
-    assertEqual(shown(v), count, 'complete visible layers')
+    assertEqual(shown(v), count, 'STACK-001 complete visible layers')
     local scale = NODE_SCALE[v.i3dMappings.contentCollision][2]
-    close(scale, math.max(model.minScale, count / model.layers), 'built-in collision scale')
+    close(scale, math.max(model.minScale, count / model.layers), 'STACK-002 built-in collision scale')
     local time = v:getAnimationTime('fillAnimation')
     close(model.minScale + (1 - model.minScale) * time, scale, 'animation scale matches collision')
     if count > 0 then
@@ -39,7 +39,7 @@ function tests.eachFullSizeShowsWholeLayersAtItsRealHeight()
     for _, size in ipairs({1000, 2500, 5000}) do
         local v = layeredPallet(size)
         PalletDepotPalletMass.applyCapacity(v, size)
-        assertEqual(v:addFillUnitFillLevel(1, 1, size, 5, 0), size, 'litres preserved')
+        assertEqual(v:addFillUnitFillLevel(1, 1, size, 5, 0), size, 'liters preserved')
         assertLayers(v, size, PALLET_MODELS[size].layers)
     end
 end
@@ -48,7 +48,7 @@ function tests.partSoldPalletFollowsFillInWholeLayers()
     local v, unit = layeredPallet(5000)
     v:addFillUnitFillLevel(1, 1, 5000, 5, 0)
     v:addFillUnitFillLevel(1, 1, -2900, 5, 0)
-    assertEqual(unit.fillLevel, 2100, 'part sold litres')
+    assertEqual(unit.fillLevel, 2100, 'part sold liters')
     assertLayers(v, 5000, 3)
     v:addFillUnitFillLevel(1, 1, -2100, 5, 0)
     assertLayers(v, 5000, 0)
@@ -90,9 +90,9 @@ function tests.realSaveAndLoadRestoresLitresLayersCollisionAndLook()
         FillUnit.onLoad(after, save)
         FillUnit.onPostLoad(after, save)
         Pallet.onPostLoad(after, save)
-        close(afterUnit.fillLevel, unit.fillLevel, 'saved litres')
-        assertEqual(after.palletDepotCapacity, size, 'saved capacity')
-        assertEqual(after.palletDepotMaxMass, 400, 'saved mass cap')
+        close(afterUnit.fillLevel, unit.fillLevel, 'saved liters')
+        assertEqual(after.palletDepotCapacity, size, 'MASS-030 MASS-031 saved capacity')
+        assertEqual(after.palletDepotMaxMass, 400, 'MASS-031 saved mass cap')
         assertLayers(after, size, math.ceil(PALLET_MODELS[size].layers * 0.41))
         assertEqual(after.palletDepotGoodsFillType, 5, 'product look restored')
     end
@@ -107,8 +107,8 @@ function tests.realJoinStreamRestoresPartialLayersAndProductLook()
     local client, unit = layeredPallet(5000, false)
     FillUnit.onReadStream(client, STREAM, {getIsServer = function() return true end})
     assertEqual(#STREAM, 0, 'stream fully consumed')
-    assertEqual(unit.fillLevel, 2100, 'joining client litres')
-    assertEqual(client.palletDepotCapacity, 5000, 'joining client capacity')
+    assertEqual(unit.fillLevel, 2100, 'joining client liters')
+    assertEqual(client.palletDepotCapacity, 5000, 'MASS-021 joining client capacity')
     assertLayers(client, 5000, 3)
     assertEqual(client.palletDepotGoodsFillType, 5, 'joining client product look')
 end
@@ -139,9 +139,9 @@ function tests.nativeGeometryKeepsMaterialsAndChangesWithTheProduct()
 end
 
 function tests.requestedLayerCountsAreExplicit()
-    assertEqual(PALLET_MODELS[1000].layers, 1, '1K one box tall')
-    assertEqual(PALLET_MODELS[2500].layers, 3, '2.5K three boxes tall')
-    assertEqual(PALLET_MODELS[5000].layers, 6, '5K existing height')
+    assertEqual(PALLET_MODELS[1000].layers, 1, 'PAL-001 1K one box tall')
+    assertEqual(PALLET_MODELS[2500].layers, 3, 'PAL-001 2.5K three boxes tall')
+    assertEqual(PALLET_MODELS[5000].layers, 6, 'PAL-001 5K existing height')
 end
 
 function tests.relativeProductionModelUsesOriginalModRoot()
@@ -193,14 +193,14 @@ function tests.nativeClonesKeepSkinGraphAndOnlyBottomRow()
         assertEqual(#NATIVE_NODES[first].skin, 12, 'all original skin joints retained')
         for i = 0, 11 do
             local box = getChildAt(content, i)
-            assertEqual(NODE_VISIBLE[box], i < 4, 'only complete bottom row visible')
+            assertEqual(NODE_VISIBLE[box], i < 4, 'CARGO-011 only complete bottom row visible')
             assertEqual(NATIVE_NODES[first].skin[i + 1], box, 'cloned skin binding remapped')
         end
         local function check(n)
             if NATIVE_NODES[n].shape then
-                assertEqual(NATIVE_NODES[n].body, 0, 'native node has no rigid body')
-                assertEqual(NATIVE_NODES[n].compound, false, 'native node is not a compound child')
-                assertEqual(NATIVE_NODES[n].filter, 0, 'native node excluded from physics/UAL')
+                assertEqual(NATIVE_NODES[n].body, 0, 'CARGO-010 native node has no rigid body')
+                assertEqual(NATIVE_NODES[n].compound, false, 'CARGO-010 native node is not a compound child')
+                assertEqual(NATIVE_NODES[n].filter, 0, 'CARGO-010 native node excluded from physics/UAL')
             end
             for _, child in ipairs(NATIVE_NODES[n].children) do check(child) end
         end
@@ -216,13 +216,13 @@ function tests.pendingLoadCannotAttachAfterProductChangesOrDeletion()
     v:addFillUnitFillLevel(1, 1, -1000, 5, 0)
     v:addFillUnitFillLevel(1, 1, 1000, 6, 0)
     finishNativeLoad(old.id)
-    assertEqual(v.palletDepotGoodsNodes, nil, 'stale load cannot attach')
+    assertEqual(v.palletDepotGoodsNodes, nil, 'CARGO-003 stale load cannot attach')
     assertEqual(NATIVE_RELEASES[old.id], 1, 'old request released once')
     local pending = v.palletDepotGoodsRequest
     v.isDeleted = true
     PalletDepotGoodsLook.clear(v)
     finishNativeLoad(pending.id)
-    assertEqual(v.palletDepotGoodsNodes, nil, 'deleted vehicle receives no visuals')
+    assertEqual(v.palletDepotGoodsNodes, nil, 'CARGO-003 deleted vehicle receives no visuals')
     assertEqual(NATIVE_RELEASES[pending.id], 1, 'deleted request released once')
     NATIVE_DEFER_LOAD = false
 end
@@ -233,7 +233,7 @@ function tests.failedNativeLoadReleasesResourcesWithoutCartons()
     v:addFillUnitFillLevel(1, 1, 1000, 5, 0)
     local pending = v.palletDepotGoodsRequest
     finishNativeLoad(pending.id, true)
-    assertEqual(NATIVE_RELEASES[pending.id], 1, 'failed request released')
+    assertEqual(NATIVE_RELEASES[pending.id], 1, 'CARGO-003 failed request released')
     assertEqual(v.palletDepotGoodsNodes, nil, 'failed load invents no substitute carton')
     NATIVE_DEFER_LOAD = false
 end
@@ -265,7 +265,7 @@ function tests.plankSkinFitsEveryLayerWithoutScalingItsSkeleton()
             local node = whole.shape
             while NATIVE_NODES[node] do
                 local scale = NODE_SCALE[node] or {1, 1, 1}
-                for axis = 1, 3 do close(scale[axis], 1, 'skeleton ancestors must stay at unit scale') end
+                for axis = 1, 3 do close(scale[axis], 1, 'CARGO-014 skeleton ancestors must stay at unit scale') end
                 node = NATIVE_NODES[node].parent
             end
             local scale, translation = NATIVE_NODES[whole.shape].cargoScale, NATIVE_NODES[whole.node].translation
@@ -294,7 +294,7 @@ function tests.skinnedCargoMovesBonesAndNeverScalesThem()
         local layers = #v.spec_pallet.contents[1].objects
         assertEqual(#v.palletDepotGoodsNodes, layers, 'one native row per depot layer')
         for _, cargo in ipairs(v.palletDepotGoodsNodes) do
-            close((NODE_SCALE[cargo] or {1, 1, 1})[2], 1, 'cargo root is not scaled')
+            close((NODE_SCALE[cargo] or {1, 1, 1})[2], 1, 'CARGO-015 cargo root is not scaled')
             local content = nativeContent(cargo)
             local skin = getChildAt(content, 0)
             local scale = NATIVE_NODES[skin].cargoScale

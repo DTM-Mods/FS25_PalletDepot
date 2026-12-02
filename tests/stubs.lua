@@ -1,6 +1,7 @@
 -- Stand-ins for the parts of the FS25 engine the tested scripts touch, plus helpers to build test objects.
 -- Loaded by tests/run_tests.py into a fresh Lua runtime before the mod's scripts and one test file.
 
+table.unpack = table.unpack or unpack   -- Lua 5.1 (the game) has only the global
 g_currentModName = "FS25_PalletDepot"
 g_currentModDirectory = "/mods/FS25_PalletDepot/"
 

@@ -18,7 +18,7 @@ ROOT = os.path.dirname(HERE)
 PRICE = 50000
 # no daily upkeep (user's decision, 2026-10-26); <dailyUpkeep>0</dailyUpkeep> says so (ModHub's TestRunner wants the element)
 CAPACITY = 1000000                # the most a depot can hold; PalletDepotOptions.lua can lower it per depot
-CYCLES_PER_HOUR = 1000          # litres moved per hour and line (1 L in -> 1 L out)
+CYCLES_PER_HOUR = 1000          # liters moved per hour and line (1 L in -> 1 L out)
 WALL_LIGHT = "$data/shared/assets/lights/lizard/buildings/industrialWallLight.xml"
 SELLING_STATION = 'appearsOnStats="false" supportsExtension="false" allowMissions="false" hideFromPricesMenu="true"'
 

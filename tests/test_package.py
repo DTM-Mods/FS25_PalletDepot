@@ -1,0 +1,145 @@
+"""docs/specs/package.md: modDesc, scripts and load order, key binding, texts, release."""
+import re
+import xml.etree.ElementTree as ET
+
+from harness import ROOT, Game, check, eq, moddesc, read, script_order, strip_lua_comments, test
+
+SCRIPTS = ["PalletDepot", "PalletDepotLineNames", "PalletDepotOptionalProducts", "PalletDepotStock",
+           "PalletDepotReport", "PalletDepotHideEmpty", "PalletDepotPriceTicker", "PalletDepotSchedules",
+           "PalletDepotScheduleDialog", "PalletDepotAutoManager", "PalletDepotPallets", "PalletDepotStoring",
+           "PalletDepotPalletMass", "PalletDepotStack", "PalletDepotGoodsLook", "PalletDepotSpawnSizes",
+           "PalletDepotOptions", "PalletDepotSpawn", "PalletDepotAutoSpawn", "PalletDepotSpawnDialog",
+           "PalletDepotOverview"]
+
+
+@test
+def moddesc_basics():
+    root = moddesc()
+    eq(root.get("descVersion"), "116", "PKG-001 descVersion")
+    eq(root.findtext("title/en"), "Logistics Hub", "PKG-001 English title")
+    eq(root.findtext("title/de"), "Logistikzentrum", "PKG-001 German title")
+    eq(root.findtext("author"), "DTM Mods, Fennell, PropaineX", "PKG-001 author")
+    eq(root.findtext("iconFilename"), "icon_palletDepot.dds", "PKG-001 icon")
+    check((ROOT / "icon_palletDepot.dds").is_file(), "PKG-001 the icon file exists")
+    eq(root.find("multiplayer").get("supported"), "true", "PKG-001 multiplayer supported")
+
+
+@test
+def scripts_listed_in_order():
+    eq(script_order(), ["scripts/%s.lua" % s for s in SCRIPTS], "PKG-002 the scripts and their order")
+    for rel in script_order():
+        check((ROOT / rel).is_file(), "PKG-002 %s exists" % rel)
+    on_disk = sorted("scripts/" + p.name for p in (ROOT / "scripts").glob("*.lua"))
+    eq(on_disk, sorted(script_order()), "PKG-002 every Lua file in scripts/ is listed")
+
+
+@test
+def scripts_load_in_lua51():
+    game = Game()
+    eq(game.run("return _VERSION"), "Lua 5.1", "PKG-003 the scripts run in Lua 5.1")
+    for name in SCRIPTS:
+        check(game.run("return type(%s)" % name) == "table", "PKG-003 %s defines its global table" % name)
+
+
+@test
+def store_items():
+    items = [e.get("xmlFilename") for e in moddesc().findall("storeItems/storeItem")]
+    eq(items, ["placeables/depot_food.xml", "placeables/depot_goods.xml", "vehicles/depotPallet1000.xml",
+               "vehicles/depotPallet2500.xml", "vehicles/depotPallet5000.xml"], "PKG-004 the five shop items")
+
+
+@test
+def key_binding():
+    root = moddesc()
+    actions = root.findall("actions/action")
+    eq([(a.get("name"), a.get("category")) for a in actions], [("PALLET_DEPOT_OVERVIEW", "SYSTEM")],
+       "PKG-010 the action and its category")
+    bindings = root.findall("inputBinding/actionBinding")
+    eq(len(bindings), 1, "PKG-010 one action binding")
+    eq(bindings[0].get("action"), "PALLET_DEPOT_OVERVIEW", "PKG-010 bound action")
+    eq([(b.get("device"), b.get("input")) for b in bindings[0].findall("binding")],
+       [("KB_MOUSE_DEFAULT", "KEY_rshift KEY_p")], "PKG-010 Right Shift + P, keyboard only (no controller)")
+    texts = {t.get("name"): t.findtext("en") for t in root.findall("l10n/text")}
+    eq(texts["input_PALLET_DEPOT_OVERVIEW"], "Logistics Hub: productions", "PKG-010 the action's English name")
+
+
+@test
+def texts_complete():
+    names = [t.get("name") for t in moddesc().findall("l10n/text")]
+    eq(len(names), len(set(names)), "PKG-020 no text defined twice")
+    for t in moddesc().findall("l10n/text"):
+        check((t.findtext("en") or "").strip() != "", "PKG-020 %s has English" % t.get("name"))
+        check((t.findtext("de") or "").strip() != "", "PKG-020 %s has German" % t.get("name"))
+
+
+GAME_TEXTS = {"typeDesc_pallet", "configuration_valueDefault", "unit_literShort", "action_openGate", "action_closeGate"}
+
+
+@test
+def every_text_used_exists():
+    defined = {t.get("name") for t in moddesc().findall("l10n/text")}
+    used = set()
+    for folder, pattern in (("placeables", "*.xml"), ("vehicles", "*.xml"), ("gui", "*.xml")):
+        for path in (ROOT / folder).glob(pattern):
+            used |= set(re.findall(r"\$l10n_([A-Za-z0-9_]+)", path.read_text(encoding="utf-8")))
+            # the doors' texts are the game's own keys without $l10n_
+            used |= set(re.findall(r'(?:posText|negText)="([^"]+)"', path.read_text(encoding="utf-8")))
+    lua_used = set()
+    for rel in script_order():
+        code = strip_lua_comments(read(rel))
+        lua_used |= set(re.findall(r'"((?:pdo|depot)_[A-Za-z0-9]+)"', code))
+        lua_used |= set(re.findall(r'getText\("([A-Za-z0-9_]+)"\)', code))
+    # "pdo_month" .. period: the twelve month names
+    lua_used |= {"pdo_month%d" % i for i in range(1, 13)}
+    lua_used.discard("pdo_month")
+    check(len(lua_used) > 100, "PKG-021 the scan finds the scripts' texts (%d)" % len(lua_used))
+    game_titles = {u for u in used if u.startswith("fillType_")}
+    check(len(game_titles) > 10, "PKG-021 lines named after the game's fill type titles")
+    missing = sorted((used | lua_used) - defined - GAME_TEXTS - game_titles)
+    eq(missing, [], "PKG-021 texts used but not defined in modDesc")
+    check((used - defined) <= GAME_TEXTS | game_titles, "PKG-021 the XMLs use only the game's own texts beyond "
+          "modDesc: %s" % sorted((used - defined) - GAME_TEXTS - game_titles))
+
+
+@test
+def description_numbers_match_the_xml():
+    desc = moddesc().findtext("description/en")
+    food = ET.parse(ROOT / "placeables/depot_food.xml").getroot()
+    goods = ET.parse(ROOT / "placeables/depot_goods.xml").getroot()
+    for hub in (food, goods):
+        price = int(hub.findtext("storeData/price"))
+        eq(price, 50000, "PKG-022 hub price in the XML")
+        eq(hub.findtext("storeData/dailyUpkeep"), "0", "PKG-022 no upkeep in the XML")
+        caps = {c.get("capacity") for c in hub.findall("productionPoint/storage/capacity")}
+        eq(caps, {"1000000"}, "PKG-022 1,000,000 L per product in the XML")
+    eq(desc.count("Price: $50,000"), 2, "PKG-022 both hubs at $50,000 in the description")
+    eq(desc.count("Monthly upkeep: none"), 2, "PKG-022 no upkeep in the description")
+    check("up to 1,000,000 L per product" in desc, "PKG-022 1,000,000 L per product in the description")
+    for size, price in ((1000, "600"), (2500, "1,000"), (5000, "1,500")):
+        pallet = ET.parse(ROOT / ("vehicles/depotPallet%d.xml" % size)).getroot()
+        eq(int(pallet.findtext("storeData/price")), int(price.replace(",", "")), "PKG-022 pallet %d price in XML" % size)
+        unit = pallet.find("fillUnit/fillUnitConfigurations/fillUnitConfiguration/fillUnits/fillUnit")
+        eq(int(unit.get("capacity")), size, "PKG-022 pallet %d capacity in XML" % size)
+        block = "Own pallet (%s L)\nCategory: Pallets (not sold in the shop: the hubs put goods out on them)\n" \
+                "Price: $%s\nCapacity: %s l" % (format(size, ","), price, format(size, ","))
+        check(block in desc, "PKG-022 the description's block for the %d L pallet" % size)
+    check("Right Shift + P opens the productions window" in desc, "PKG-022 the hotkey in the description")
+    binding = moddesc().find("inputBinding/actionBinding/binding").get("input")
+    eq(binding, "KEY_rshift KEY_p", "PKG-022 the hotkey the description names is the binding")
+
+
+@test
+def two_zip_names():
+    build = read(".github/workflows/build.yml")
+    eq(re.search(r"^\s*zip-name:\s*(\S+)", build, re.M).group(1), "FS25_LogisticsHub", "PKG-030 the new zip name")
+    eq(re.search(r"^\s*zips:\s*(.+)$", build, re.M).group(1).split(), ["FS25_LogisticsHub", "FS25_PalletDepot"],
+       "PKG-030 both zips are released")
+    check("cp build/FS25_LogisticsHub.zip build/FS25_PalletDepot.zip dist/" in build,
+          "PKG-030 the same build is copied under both names")
+
+
+@test
+def lua_size_limit():
+    for rel in script_order():
+        size = (ROOT / rel).stat().st_size
+        check(size <= 512 * 1024, "PKG-031 %s is at most 0.5 MB (%d bytes)" % (rel, size))

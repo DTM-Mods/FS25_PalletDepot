@@ -1,0 +1,38 @@
+# Package (PKG)
+What the mod is made of: its modDesc, the scripts and the order they load in, the key binding, the texts and the
+two zips it is released as. Everything here can be read from the files in the repository.
+
+## modDesc
+- **PKG-001** modDesc.xml (descVersion 116) names the mod "Logistics Hub" in English and "Logistikzentrum" in
+  German, by "DTM Mods, Fennell, PropaineX", with the icon `icon_palletDepot.dds`, and declares multiplayer
+  support.
+- **PKG-002** The mod loads 21 scripts, in this order: PalletDepot, PalletDepotLineNames,
+  PalletDepotOptionalProducts, PalletDepotStock, PalletDepotReport, PalletDepotHideEmpty, PalletDepotPriceTicker,
+  PalletDepotSchedules, PalletDepotScheduleDialog, PalletDepotAutoManager, PalletDepotPallets, PalletDepotStoring,
+  PalletDepotPalletMass, PalletDepotStack, PalletDepotGoodsLook, PalletDepotSpawnSizes, PalletDepotOptions,
+  PalletDepotSpawn, PalletDepotAutoSpawn, PalletDepotSpawnDialog, PalletDepotOverview (each `scripts/<name>.lua`).
+  Every listed file exists and every Lua file in `scripts/` is listed.
+- **PKG-003** All 21 scripts load in that order in Lua 5.1 with only the game's globals present, and each defines
+  its global table of the same name.
+- **PKG-004** The shop lists five items: `placeables/depot_food.xml`, `placeables/depot_goods.xml`,
+  `vehicles/depotPallet1000.xml`, `vehicles/depotPallet2500.xml` and `vehicles/depotPallet5000.xml`.
+
+## Key binding
+- **PKG-010** The mod adds the action `PALLET_DEPOT_OVERVIEW` (category SYSTEM), bound by default to Right Shift + P
+  on keyboard and mouse (`KEY_rshift KEY_p`), with no controller binding; its English name is "Logistics Hub:
+  productions".
+
+## Texts
+- **PKG-020** Every text in modDesc's l10n has an English and a German value, and no text name is defined twice.
+- **PKG-021** Every `$l10n_` text the placeables, the pallets and the GUI files use, and every `pdo_` or `depot_`
+  text the scripts ask for, is defined in modDesc; the only other texts used are the game's own: its fill type
+  titles (`fillType_...`), `typeDesc_pallet`, `configuration_valueDefault`, `unit_literShort`, `action_openGate`
+  and `action_closeGate`.
+- **PKG-022** The numbers in the English description match the shop data: both hubs cost $50,000 with no upkeep,
+  the own pallets cost $600 / $1,000 / $1,500 and hold 1,000 / 2,500 / 5,000 l, each hub stores up to
+  1,000,000 L per product, and Right Shift + P opens the productions window.
+
+## Release
+- **PKG-030** CI builds and releases the same mod under two zip names: `FS25_LogisticsHub` (the new name) and
+  `FS25_PalletDepot` (the old name, which savegames that already have the mod need).
+- **PKG-031** The mod stays within GIANTS' ModHub limits: every script is at most 0.5 MB.

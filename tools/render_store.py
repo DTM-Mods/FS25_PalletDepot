@@ -71,7 +71,7 @@ def frame(direction_i3d, margin):
         cy = (max(p.y for p in pts) + min(p.y for p in pts)) / 2 - 0.5
         right = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
         up = cam.matrix_world.to_3x3() @ Vector((0, 1, 0))
-        target = target + (right * cx + up * cy) * hi * 0.7   # re-centre the projected box
+        target = target + (right * cx + up * cy) * hi * 0.7   # re-center the projected box
 
 
 def set_brand(brand):

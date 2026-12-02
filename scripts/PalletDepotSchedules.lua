@@ -213,7 +213,7 @@ function PalletDepotScheduleEvent:run(connection)
     end
 end
 
--- --- join synchronisation (all schedules of a production point travel with its join data) -----------
+-- --- join synchronization (all schedules of a production point travel with its join data) -----------
 
 function PalletDepotSchedules.writeStream(productionPoint, streamId, connection)
     if connection:getIsServer() then

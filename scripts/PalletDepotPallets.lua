@@ -1,6 +1,6 @@
 -- Depot-only 1,000/2,500/5,000 L carriers; GoodsLook attaches the original product's cargo.
 -- Original product-pallet metadata is retained for the Spawn goods pictures and size-zero settings.
--- Server-owned settings are saved by building ID and synchronised with clients.
+-- Server-owned settings are saved by building ID and synchronized with clients.
 
 PalletDepotPallets = {}
 PalletDepotPallets.FILENAME = "palletDepotPallets.xml"
@@ -43,7 +43,7 @@ function PalletDepotPallets.onFillUnitLoad(vehicle, savegame)
         return
     end
     for _, fillUnit in ipairs(spec.fillUnits) do
-        fillUnit.ignoreFillLimit = true     -- maxMass caps the weight only, the pallet still takes its full litres
+        fillUnit.ignoreFillLimit = true     -- maxMass caps the weight only, the pallet still takes its full liters
         for fillTypeIndex in pairs(g_fillTypeManager.indexToFillType) do
             if fillTypeIndex ~= FillType.UNKNOWN then
                 fillUnit.supportedFillTypes[fillTypeIndex] = true
@@ -279,7 +279,7 @@ function PalletDepotPalletsEvent:run(connection)
     end
 end
 
--- --- join synchronisation -------------------------------------------------------------------------------
+-- --- join synchronization -------------------------------------------------------------------------------
 
 function PalletDepotPallets.writeStream(productionPoint, streamId, connection)
     if connection:getIsServer() then

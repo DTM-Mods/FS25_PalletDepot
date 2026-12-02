@@ -32,11 +32,11 @@ function tests.cachedOversizePalletStillPacksThreeAcrossUsingRealAutoload()
         close(before.spec_universalAutoload.currentActualWidth / 0.95, 2,
             'bad cached measurement reproduces two across')
         local corrected = UniversalAutoload.getContainerType(object)
-        close(corrected.sizeX, 1.2, 'pallet width')
-        close(corrected.sizeZ, 0.8, 'pallet length')
-        close(corrected.sizeY, PALLET_MODELS[size].height, 'full pallet height')
-        assertEqual(bad.sizeX, 1.3, 'shared cached type is untouched')
-        assertEqual(bad.offset.x, 0.05, 'shared offset is untouched')
+        close(corrected.sizeX, 1.2, 'STACK-010 pallet width')
+        close(corrected.sizeZ, 0.8, 'STACK-010 pallet length')
+        close(corrected.sizeY, PALLET_MODELS[size].height, 'STACK-010 full pallet height')
+        assertEqual(bad.sizeX, 1.3, 'STACK-010 shared cached type is untouched')
+        assertEqual(bad.offset.x, 0.05, 'STACK-010 shared offset is untouched')
         local trailer = {spec_universalAutoload = {loadArea = {{width = 2.44, length = 13.4,
             height = 2.5, startNode = createTransformGroup()}}, currentLayerCount = 0,
             currentLayerHeight = 0, nextLayerHeight = 0}}
@@ -59,11 +59,11 @@ function tests.partialHeightFollowsCollisionWithoutChangingOtherPallets()
     AUTOLOAD_NODES[partial.i3dMappings.contentCollision.nodeId].scale[2] = 0.5
     local small = PalletDepotStack.getAutoloadType(partial, cached)
     local large = PalletDepotStack.getAutoloadType(full, cached)
-    close(small.sizeY, 0.804, 'three layers on a partly emptied 5K pallet')
+    close(small.sizeY, 0.804, 'STACK-010 three layers on a partly emptied 5K pallet')
     close(large.sizeY, 1.464, 'another full 5K pallet')
     close(cached.sizeY, 1.6, 'cached source type is isolated')
     AUTOLOAD_NODES[partial.i3dMappings.contentCollision.nodeId].scale[2] = 0.001
-    close(PalletDepotStack.getAutoloadType(partial, cached).sizeY, 0.14532, 'empty collision scale')
+    close(PalletDepotStack.getAutoloadType(partial, cached).sizeY, 0.14532, 'STACK-010 empty collision scale')
 end
 
 function tests.otherPalletsNilAndAbsentAutoloadKeepTheirBehavior()
@@ -72,17 +72,17 @@ function tests.otherPalletsNilAndAbsentAutoloadKeepTheirBehavior()
     object.configFileName = '/otherMod/woodBeamPallet.xml'
     UniversalAutoload.LOADING_TYPES[object.i3dFilename] = cached
     PalletDepotStack.installAutoload()
-    assertEqual(UniversalAutoload.getContainerType(object), cached, 'other mod pallets are untouched')
-    assertEqual(UniversalAutoload.getContainerType(nil), nil, 'nil objects retain UAL behavior')
-    assertEqual(PalletDepotStack.getAutoloadType(pallet(5000), nil), nil, 'not-yet-measurable objects wait')
+    assertEqual(UniversalAutoload.getContainerType(object), cached, 'STACK-011 other mod pallets are untouched')
+    assertEqual(UniversalAutoload.getContainerType(nil), nil, 'STACK-011 nil objects retain UAL behavior')
+    assertEqual(PalletDepotStack.getAutoloadType(pallet(5000), nil), nil, 'STACK-011 not-yet-measurable objects wait')
     local wrapper = UniversalAutoload.getContainerType
     PalletDepotStack.installAutoload()
-    assertEqual(UniversalAutoload.getContainerType, wrapper, 'installation is idempotent')
+    assertEqual(UniversalAutoload.getContainerType, wrapper, 'STACK-012 installation is idempotent')
     local old = _G.FS25_UniversalAutoload
     _G.FS25_UniversalAutoload = nil
     PalletDepotStack.autoloadInstalled = nil
     PalletDepotStack.installAutoload()
-    assertEqual(PalletDepotStack.autoloadInstalled, nil, 'Autoload is optional')
+    assertEqual(PalletDepotStack.autoloadInstalled, nil, 'STACK-012 Autoload is optional')
     _G.FS25_UniversalAutoload = old
     PalletDepotStack.autoloadInstalled = true
 end
@@ -149,11 +149,11 @@ function tests.unavailableCollisionMappingKeepsAutoloadMeasurement()
     for _, mappings in ipairs({{}, {contentCollision = {}}, {contentCollision = {nodeId = 0}}}) do
         object.i3dMappings = mappings
         assertEqual(PalletDepotStack.getAutoloadType(object, measured), measured,
-            'unresolved collision mapping retains measured dimensions')
+            'STACK-011 unresolved collision mapping retains measured dimensions')
     end
     object.i3dMappings = nil
     assertEqual(PalletDepotStack.getAutoloadType(object, measured), measured,
-        'absent mapping retains measured dimensions')
+        'STACK-011 absent mapping retains measured dimensions')
 end
 
 return tests

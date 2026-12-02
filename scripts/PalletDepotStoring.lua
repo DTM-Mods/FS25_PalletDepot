@@ -5,7 +5,7 @@
 -- stock stays in the building until it is spawned with Spawn goods, delivered or sold. No new output mode is added,
 -- so the game's menus and other mods keep working.
 --
--- Hubs store by default; other productions keep the game's behaviour unless set. With Production Storage Control
+-- Hubs store by default; other productions keep the game's behavior unless set. With Production Storage Control
 -- installed its own Storing mode (which it sets for everything by default) stays in charge, so the default is off.
 -- The server owns the choice: saved with the savegame (palletDepotStoring.xml, by the building's unique id and the
 -- product's name), every change sent to all clients, joining clients get it with the production point's join data.
@@ -114,7 +114,7 @@ function PalletDepotStoringEvent:run(connection)
     end
 end
 
--- --- join synchronisation -------------------------------------------------------------------------------
+-- --- join synchronization -------------------------------------------------------------------------------
 
 function PalletDepotStoring.writeStream(productionPoint, streamId, connection)
     if connection:getIsServer() then

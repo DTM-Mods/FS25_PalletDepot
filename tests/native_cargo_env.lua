@@ -1,5 +1,5 @@
 -- Engine stand-ins for native I3D loading, graph cloning, mappings and materials.
--- Pallet/FillUnit/AnimatedVehicle behaviour is loaded from the real game's source by stack_test.lua.
+-- Pallet/FillUnit/AnimatedVehicle behavior is loaded from the real game's source by stack_test.lua.
 ClassIds, RigidBodyType = {SHAPE = 1}, {NONE = 0}
 Logging = {warning = function() end}
 NATIVE_NODES, NATIVE_LOADS, NATIVE_RELEASES = {}, {}, {}
@@ -176,7 +176,7 @@ g_i3DManager = {
     end,
     releaseSharedI3DFile = function(_, id) NATIVE_RELEASES[id] = (NATIVE_RELEASES[id] or 0) + 1 end
 }
--- Source I3D text is not available here: no skin bones are reported (per-layer behaviour).
+-- Source I3D text is not available here: no skin bones are reported (per-layer behavior).
 function loadXMLFile() return 0 end
 function setRotation(n, x, y, z) NATIVE_NODES[n].rotation = {x, y, z} end
 function getName(n) return NATIVE_NODES[n].name or 'node' .. tostring(n) end

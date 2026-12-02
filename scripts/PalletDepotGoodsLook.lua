@@ -87,7 +87,7 @@ end
 
 -- Names of the nodes that act as skin bones in an I3D (e.g. boardsStack2..8 posing one skinned mesh).
 -- Hiding a bone hides nothing, so pallets whose layers are bones must be drawn whole. Cached per file;
--- a binary/unreadable I3D gives an empty set (old per-layer behaviour).
+-- a binary/unreadable I3D gives an empty set (old per-layer behavior).
 PalletDepotGoodsLook.boneCache = {}
 function PalletDepotGoodsLook.getBoneNames(i3d)
     local cached = PalletDepotGoodsLook.boneCache[i3d]
@@ -217,7 +217,7 @@ local function fitShape(cargo, shape, materials, inPlace)
     return entry
 end
 
--- Native skinned cargo is one piece modelled at the mesh origin; its bones place the copies (measured on all
+-- Native skinned cargo is one piece modeled at the mesh origin; its bones place the copies (measured on all
 -- 17 base-game models). Each piece is scaled in its own space by the shader and each bone is moved (never
 -- scaled) to its fitted spot. Visible non-skinned shapes that hold bones are scaled in place by the shader.
 -- Left on the old path at the user's request (goat milk never comes out of a depot).

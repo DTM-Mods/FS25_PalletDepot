@@ -137,7 +137,7 @@ function PalletDepotSpawnDialog:getMaxCount()
     return PalletDepotSpawn.getMaxPallets(product.liters, pallet.capacity, self.fullOnly)
 end
 
--- litres the chosen pallets take out of stock
+-- liters the chosen pallets take out of stock
 function PalletDepotSpawnDialog:getAmount()
     local product, pallet = self:getProduct(), self:getPallet()
     if product == nil or pallet == nil or self:getMaxCount() < 1 then
@@ -268,7 +268,7 @@ function PalletDepotSpawnDialog:getPalletName()
     return string.format(text(pallet.size > 0 and "pdo_spawnPalletOwn" or "pdo_spawnPalletGame"), liters(pallet.capacity))
 end
 
--- the farm's colour and, in multiplayer, its icon (the game's farm icons, one per farm colour)
+-- the farm's color and, in multiplayer, its icon (the game's farm icons, one per farm color)
 local function farmLook(farm)
     if farm == nil or Farm == nil then
         return nil, nil
@@ -485,7 +485,7 @@ function PalletDepotSpawnDialog:updatePreview()
         rest >= 1 and string.format(text("pdo_spawnRest"), liters(rest)) or text("pdo_spawnAllOut"))
 end
 
--- one block per pallet: chosen full pallets green, a chosen part-filled pallet light, the others grey
+-- one block per pallet: chosen full pallets green, a chosen part-filled pallet light, the others gray
 function PalletDepotSpawnDialog:drawSegments(row, max)
     local bg = row:getAttribute("barBg")
     local gap = bg.size[1] * 0.008

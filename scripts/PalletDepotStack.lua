@@ -31,7 +31,7 @@ function PalletDepotStack.update(vehicle, fillUnitIndex)
     local scale = math.max(PalletDepotStack.MIN_SCALE, shown / layerCount)
     local time = (scale - PalletDepotStack.MIN_SCALE) / (1 - PalletDepotStack.MIN_SCALE)
     if vehicle.getAnimationExists ~= nil and vehicle:getAnimationExists("fillAnimation") then
-        -- stopAnimation's true flag avoids network events: each peer derives this from synced litres.
+        -- stopAnimation's true flag avoids network events: each peer derives this from synced liters.
         vehicle:stopAnimation("fillAnimation", true)
         -- The I3D starts at full scale, while a newly loaded animation starts at time zero.
         -- Prime time one before moving down to any partial/empty state.
@@ -45,7 +45,7 @@ function PalletDepotStack.update(vehicle, fillUnitIndex)
     vehicle.palletDepotShownLayers = shown
 end
 
--- Correct the game's floor() visibility rule (including its first-object-at-zero behaviour).
+-- Correct the game's floor() visibility rule (including its first-object-at-zero behavior).
 Pallet.onFillUnitFillLevelChanged = Utils.appendedFunction(Pallet.onFillUnitFillLevelChanged,
     function(vehicle, index) PalletDepotStack.update(vehicle, index) end)
 

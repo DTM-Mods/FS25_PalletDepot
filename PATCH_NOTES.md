@@ -73,7 +73,7 @@
 # 1.5.3.0 - 2026-11-15 - Fix stretched, overlapping cargo (planks and others)
 
 - Fixes depot pallets showing tall stretched, overlapping slabs (planks, barrels, buckets, butter, cement bags, chocolate, potato chips, strawberries, tomatoes, wool, prefab walls, silage additive, and any mod pallet built the same way). Their layers are bones of one skinned mesh, so hiding a layer hid nothing and every layer drew the whole stack. Such cargo is now drawn once, fitted to the pallet's size (1,000 / 2,500 / 5,000 L) and shrinking with the fill level.
-- Stacking collision, sizes, weights and litres unchanged (cargo stays visual only).
+- Stacking collision, sizes, weights and liters unchanged (cargo stays visual only).
 - Untested in game.
 
 # 1.5.2.0 — 2026-11-13 — Restore missing cargo
@@ -87,7 +87,7 @@
 
 - Lettuce uses its original open crates and visible lettuce heads; carrot bags use the original bags, meshes and textures. Other products likewise load their original game or installed-mod cargo instead of HUD pictures on closed boxes.
 - Full 1,000 L pallets are one layer tall (0.364 m including wood). Full 2,500 L pallets are three layers tall (0.804 m). The 5,000 L size remains six layers (1.464 m).
-- Keeps the existing built-in stacking collision, fork gaps, 400 kg weight limit, litres and multiplayer synchronisation. Native cargo is visual only.
+- Keeps the existing built-in stacking collision, fork gaps, 400 kg weight limit, liters and multiplayer synchronization. Native cargo is visual only.
 - Original material maps are loaded from the installed game/mods. No copied third-party models or texture cache is shipped.
 - Lettuce and carrot-bag cargo rendered and visually checked in GIANTS Editor in all three sizes. Native crates, leaves, bag geometry and textures are present. Untested in game: physics, multiplayer and other products. Indivisible cargo is fitted as a complete assembly to the depot collision envelope.
 
@@ -97,10 +97,10 @@
 
 # 1.5.0.0 — 2026-11-13 — Pallets with matching heights
 
-- Depot spawns now use our own product-labelled cartons in 1,000 L, 2,500 L and 5,000 L sizes.
+- Depot spawns now use our own product-labeled cartons in 1,000 L, 2,500 L and 5,000 L sizes.
 - All three sizes use a 1.20 × 0.80 m base. Full heights, including the wooden pallet, are 0.584 m, 1.024 m and 1.464 m.
 - Cartons appear in complete layers, rounded up. When goods are sold, the visible layers and built-in collision shrink together.
 - Mix sizes when stacking or loading a truck. Universal Autoload measures the pallet collision using its own code.
-- Keeps the 400 kg weight cap, fork gaps, product information, Spawn goods window, saved litres and multiplayer synchronisation.
+- Keeps the 400 kg weight cap, fork gaps, product information, Spawn goods window, saved liters and multiplayer synchronization.
 - Pallets from earlier saves that use another product's model keep that model. Newly spawned depot sizes use the new models. Other productions keep their existing pallets.
 - Untested in game. Offline game-Lua and source-build validation are recorded with the implementation handoff.

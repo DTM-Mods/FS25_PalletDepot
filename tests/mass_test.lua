@@ -62,9 +62,9 @@ function tests.depotSpawnGoods5000LButterIsAtMost400kg()
     PalletDepotSpawn.request(pp, BUTTER, 5000, 1, 1)
     runUpdates()
     local v = only("5,000 L")
-    assertEqual(v.configFileName, "/mods/FS25_PalletDepot/vehicles/depotPallet5000.xml", "our own pallet")
-    assertEqual(v:getFillUnitFillLevel(1), 5000, "litres on it")
-    assertCapped(v, "5,000 L butter at the depot")
+    assertEqual(v.configFileName, "/mods/FS25_PalletDepot/vehicles/depotPallet5000.xml", "SPAWN-012 our own pallet")
+    assertEqual(v:getFillUnitFillLevel(1), 5000, "SPAWN-020 liters on it")
+    assertCapped(v, "MASS-001 5,000 L butter at the depot")
 end
 
 function tests.uncappedTheSamePalletWouldWeigh775kg()
@@ -83,7 +83,7 @@ function tests.depot1000LIsNotRaised()
     runUpdates()
     local v = only("1,000 L")
     v:update()
-    assertEqual(math.floor(v:massKg() + 0.5), 210, "60 kg + 1,000 L x 0.15 kg, under the cap")
+    assertEqual(math.floor(v:massKg() + 0.5), 210, "MASS-001 60 kg + 1,000 L x 0.15 kg, under the cap")
 end
 
 function tests.depotAutomaticSpawnIsCapped()
@@ -94,7 +94,7 @@ function tests.depotAutomaticSpawnIsCapped()
         vehicle:addFillUnitFillLevel(1, 1, 5000, BUTTER)
     end, nil)
     runUpdates()
-    assertCapped(only("automatic"), "automatic spawn at the depot")
+    assertCapped(only("automatic"), "MASS-001 automatic spawn at the depot")
 end
 
 function tests.capSurvivesSaveAndServerRestart()
@@ -104,11 +104,11 @@ function tests.capSurvivesSaveAndServerRestart()
     runUpdates()
     local xml = newSaveXML()
     Vehicle.saveToXMLFile(only("before saving"), xml, "vehicles.vehicle(0)")
-    -- restart: the game loads the pallet from the save, then puts the saved litres back
+    -- restart: the game loads the pallet from the save, then puts the saved liters back
     local v = loadPalletVehicle(FED, 1, {xmlFile = xml, key = "vehicles.vehicle(0)"}, true)
     v:addFillUnitFillLevel(1, 1, 5000, BUTTER)
-    assertEqual(v:getFillUnitFillLevel(1), 5000, "litres after loading")
-    assertCapped(v, "after a restart")
+    assertEqual(v:getFillUnitFillLevel(1), 5000, "MASS-031 liters after loading")
+    assertCapped(v, "MASS-031 after a restart")
 end
 
 function tests.palletSavedWithoutTheCapGetsItOnLoad()
@@ -118,7 +118,7 @@ function tests.palletSavedWithoutTheCapGetsItOnLoad()
     setXMLInt(xml.handle, "v#palletDepotCapacity", 5000)
     local v = loadPalletVehicle(FED, 1, {xmlFile = xml, key = "v"}, true)
     v:addFillUnitFillLevel(1, 1, 5000, BUTTER)
-    assertCapped(v, "old uncapped save")
+    assertCapped(v, "MASS-031 old uncapped save")
 end
 
 function tests.joiningPlayerGetsTheCap()
@@ -134,8 +134,8 @@ function tests.joiningPlayerGetsTheCap()
     FillUnit.onReadStream(client, STREAM, {getIsServer = function() return true end})
     Vehicle.readStream(client, STREAM, nil)
     client:addFillUnitFillLevel(1, 1, 5000, BUTTER)
-    assertEqual(client:getFillUnitCapacity(1), 5000, "client capacity")
-    assertCapped(client, "on the joining player's side")
+    assertEqual(client:getFillUnitCapacity(1), 5000, "MASS-021 client capacity")
+    assertCapped(client, "MASS-020 MASS-021 on the joining player's side")
 end
 
 function tests.playersOnlineGetTheCapWithTheSpawnEvent()
@@ -147,13 +147,13 @@ function tests.playersOnlineGetTheCapWithTheSpawnEvent()
     local event = PalletDepotPalletMassEvent.emptyNew()
     event:readStream(STREAM, nil)
     client:addFillUnitFillLevel(1, 1, 5000, BUTTER)
-    assertCapped(client, "online player's copy")
+    assertCapped(client, "MASS-003 online player's copy")
 end
 
 function tests.otherProductionsKeepTheGamesPallets()
     reset()
     local pp = production(false)
-    assertEqual(#PalletDepotSpawn.getPallets(pp, BUTTER), 0, "no 1,000 / 5,000 L pallets outside the depots")
+    assertEqual(#PalletDepotSpawn.getPallets(pp, BUTTER), 0, "SPAWN-001 no 1,000 / 5,000 L pallets outside the depots")
 end
 
 return tests

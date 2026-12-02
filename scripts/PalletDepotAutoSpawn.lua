@@ -195,7 +195,7 @@ end
 
 addModEventListener(PalletDepotAutoSpawn)
 
--- --- join synchronisation -------------------------------------------------------------------------------
+-- --- join synchronization -------------------------------------------------------------------------------
 
 function PalletDepotAutoSpawn.writeStream(productionPoint, streamId, connection)
     if connection:getIsServer() then

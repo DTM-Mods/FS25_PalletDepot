@@ -1,16 +1,28 @@
-"""Runs the mod's Lua tests offline: tests/*_test.lua against the real scripts, with the engine stubbed.
+"""Runs every offline test of the mod; exit code 0 = all passed. No game needed (pip install lupa).
 
-Each test file gets a fresh Lua runtime: tests/stubs.lua, then the scripts in SCRIPTS (in modDesc.xml's order),
-then the test file, which returns a table of test functions. Needs the lupa package (pip install lupa); GitHub
-Actions runs this after the build (test-command in .github/workflows/build.yml).
+1. tests/test_*.py: the spec tests. Each loads all 21 scripts in modDesc order into Lua 5.1 (lupa.lua51) on the
+   engine stand-ins of tests/env.lua (tests/harness.py) and checks numbered requirements of docs/specs; the check
+   messages name their IDs.
+2. tests/*_test.lua: Lua tests. Each test file gets a fresh Lua runtime: tests/stubs.lua, then the scripts in
+   SCRIPTS (in modDesc.xml's order), then the test file, which returns a table of test functions. Files whose
+   header names the game's own Lua (GIANTS' debugger source) or an installed mod only run where those exist.
 
-    python tests/run_tests.py
+GitHub Actions runs this after the build (test-command in .github/workflows/build.yml).
+
+    python tests/run_tests.py [-v]
 """
 import glob
+import importlib
 import os
 import sys
+import traceback
 
-import lupa
+sys.dont_write_bytecode = True  # no __pycache__ in the repository
+
+try:
+    import lupa.lua51 as lupa_rt  # real Lua 5.1, like the game
+except ImportError:  # older lupa: whatever Lua it brings
+    import lupa as lupa_rt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -77,8 +89,8 @@ def run_file(path):
             print("  skip (needs installed mod: %s)" % archive)
             return 0, 0
         installed_sources.append((location, filename, functions))
-    lua = lupa.LuaRuntime()
-    load = lua.eval("function(src, name) local f, err = load(src, '@' .. name) if not f then error(err) end return f() end")
+    lua = lupa_rt.LuaRuntime()
+    load = lua.eval("function(src, name) local f, err = (loadstring or load)(src, '@' .. name) if not f then error(err) end return f() end")
     load(read(os.path.join(HERE, "stubs.lua")), "stubs.lua")
     # XML-derived engine fixtures: tests cannot silently drift away from the built pallet models.
     import xml.etree.ElementTree as ET
@@ -123,8 +135,27 @@ def run_file(path):
     return len(list(tests.keys())), failed
 
 
+def run_python_tests():
+    sys.path.insert(0, HERE)
+    import harness
+    for path in sorted(glob.glob(os.path.join(HERE, "test_*.py"))):
+        importlib.import_module(os.path.splitext(os.path.basename(path))[0])
+    failed = 0
+    for fn in harness.TESTS:
+        try:
+            fn()
+            print("  ok   %s.%s" % (fn.__module__, fn.__name__))
+        except Exception as e:      # a Lua error in the mod is a failed test too
+            failed += 1
+            print("  FAIL %s.%s: %s" % (fn.__module__, fn.__name__, e))
+            if "-v" in sys.argv:
+                traceback.print_exc()
+    return len(harness.TESTS), failed
+
+
 def main():
-    total = failed = 0
+    print("tests/test_*.py")
+    total, failed = run_python_tests()
     for path in sorted(glob.glob(os.path.join(HERE, "*_test.lua"))):
         print(os.path.relpath(path, ROOT))
         count, bad = run_file(path)
