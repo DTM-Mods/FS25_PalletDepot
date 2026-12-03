@@ -77,7 +77,7 @@ function tests.allLayerBoundariesRoundUpTogether()
     end
 end
 
-function tests.realSaveAndLoadRestoresLitresLayersCollisionAndLook()
+function tests.realSaveAndLoadRestoresLitersLayersCollisionAndLook()
     for _, size in ipairs({1000, 2500, 5000}) do
         local before, unit = layeredPallet(size)
         PalletDepotPalletMass.applyCapacity(before, size)

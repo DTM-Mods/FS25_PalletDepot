@@ -15,14 +15,14 @@ VehicleLoadingState = {OK = 1, ERROR = 2}
 VehiclePropertyState = {OWNED = 1}
 SlotSystem = {LIMITED_OBJECT_PALLET = 1}
 
--- physics: the mass of each node (tonnes), as getMass / setMass see it
+-- physics: the mass of each node (metric tons), as getMass / setMass see it
 physicsMass = {}
 function getMass(node) return physicsMass[node] end
 function setMass(node, mass) physicsMass[node] = mass end
 function getTerrainHeightAtWorldPos() return 0 end
 g_terrainNode = 1
 
--- fill types: massPerLiter as FillTypeDesc.lua stores it (xml kg per liter * 0.001 = tonnes)
+-- fill types: massPerLiter as FillTypeDesc.lua stores it (xml kg per liter * 0.001 = metric tons)
 FILLTYPE_KG_PER_LITER = {}
 g_fillTypeManager.getFillTypeByIndex = function(_, index)
     return {massPerLiter = (FILLTYPE_KG_PER_LITER[index] or 1) * 0.001}

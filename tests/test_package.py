@@ -143,3 +143,56 @@ def lua_size_limit():
     for rel in script_order():
         size = (ROOT / rel).stat().st_size
         check(size <= 512 * 1024, "PKG-031 %s is at most 0.5 MB (%d bytes)" % (rel, size))
+
+
+WINDOWS = {"gui/PalletDepotOverview.xml": "PalletDepotOverview", "gui/PalletDepotSpawn.xml": "PalletDepotSpawnDialog",
+           "gui/PalletDepotSchedule.xml": "PalletDepotScheduleDialog"}
+
+
+@test
+def gui_styles_and_callbacks():
+    profiles = ET.parse(ROOT / "gui/PalletDepotOverviewProfiles.xml").getroot()
+    defined = {p.get("name") for p in profiles.iter("Profile")}
+    for p in profiles.iter("Profile"):
+        parent = p.get("extends") or ""
+        check(not parent.startswith("pd") or parent in defined,
+              "PKG-040 the style %s extends %s, which is defined" % (p.get("name"), parent))
+    game = Game()
+    for rel, script in WINDOWS.items():
+        root = ET.parse(ROOT / rel).getroot()
+        used = {e.get("profile") for e in root.iter() if e.get("profile")}
+        own = {u for u in used if u.startswith("pd")}
+        check(len(own) > 3, "PKG-040 %s uses the mod's styles" % rel)
+        eq(sorted(own - defined), [], "PKG-040 the mod's styles %s uses are defined" % rel)
+        callbacks = {e.get("onClick") for e in root.iter() if e.get("onClick")}
+        check(len(callbacks) > 1, "PKG-040 %s has buttons" % rel)
+        missing = [c for c in sorted(callbacks) if game.run("return type(%s.%s)" % (script, c)) != "function"]
+        eq(missing, [], "PKG-040 every onClick of %s is a function of %s" % (rel, script))
+
+
+@test
+def referenced_files_exist():
+    # the models the shop items load, and the two material carriers the scripts load
+    models = [ROOT / ET.parse(ROOT / item.get("xmlFilename")).getroot().findtext("base/filename")
+              for item in moddesc().findall("storeItems/storeItem")]
+    models += [ROOT / "vehicles/plankCargoMaterial.i3d", ROOT / "vehicles/skinnedCargoMaterial.i3d"]
+    eq(len(models), 7, "PKG-041 the seven models are checked")
+    for model in models:
+        check(model.is_file(), "PKG-041 %s exists" % model.name)
+        root = ET.parse(model).getroot()
+        files = [f.get("filename") for f in root.iter("File")]
+        files += [s.get("externalShapesFile") for s in root.iter("Shapes") if s.get("externalShapesFile")]
+        check(len(files) > 0, "PKG-041 %s names its files" % model.name)
+        for name in files:
+            if not name.startswith("$"):
+                check((model.parent / name).resolve().is_file(),
+                      "PKG-041 %s: %s exists" % (model.relative_to(ROOT).as_posix(), name))
+    named = set()
+    for rel in script_order():
+        named |= set(re.findall(r'"((?:gui|textures|vehicles)/[A-Za-z0-9_]+\.(?:xml|dds|i3d)|icon_[A-Za-z_]+\.dds)"',
+                                strip_lua_comments(read(rel))))
+    check({"gui/PalletDepotSpawn.xml", "textures/ui_palletBase.dds", "vehicles/depotPallet5000.xml",
+           "vehicles/skinnedCargoMaterial.i3d", "icon_palletDepot_clear.dds"} <= named,
+          "PKG-041 the scan finds the files the scripts load (%d)" % len(named))
+    for rel in sorted(named):
+        check((ROOT / rel).is_file(), "PKG-041 %s, named in a script, exists" % rel)

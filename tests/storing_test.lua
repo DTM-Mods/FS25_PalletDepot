@@ -17,7 +17,7 @@ function tests.hubsStoreByDefault()
     assertEqual(auto[7], nil, "STORE-002 flour stays in stock")
 end
 
-function tests.otherProductionsKeepTheGamesBehaviour()
+function tests.otherProductionsKeepTheGamesBehavior()
     local pp = newProductionPoint(false)
     PalletDepotStoring.onUpdateProduction(pp)
     local auto = autoSpawned(pp)

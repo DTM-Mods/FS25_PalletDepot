@@ -25,7 +25,7 @@ local function apply(vehicle, kg)
         return
     end
     vehicle.palletDepotMaxMass = kg
-    vehicle.maxComponentMass = kg / 1000         -- the game works in tonnes
+    vehicle.maxComponentMass = kg / 1000         -- the game works in metric tons
     PalletDepotPalletMass.ignoreFillLimit(vehicle)
 end
 PalletDepotPalletMass.apply = apply

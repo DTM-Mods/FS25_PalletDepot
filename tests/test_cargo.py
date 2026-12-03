@@ -196,6 +196,25 @@ def failed_and_late_loads():
 
 
 @test
+def load_for_a_dropped_request():
+    g = game()
+    r = g.run("""
+        sourceXML(FED, "pallets/cheese.i3d", 3)
+        SHARED_I3D["/mods/FS25_Fed/pallets/cheese.i3d"] = sourceModel({0.144, 0.364, 0.584})
+        DEFER_I3D = true
+        local v = ownPallet(5, 5000, 6, 1.464)
+        PalletDepotGoodsLook.update(v)
+        local load = I3D_LOADS[#I3D_LOADS]
+        v.palletDepotGoodsRequest = nil                        -- the pallet no longer waits for this model
+        finishI3D(load)
+        local deletedScene = 0
+        for id in pairs(DELETED) do if NODES[id].name == "scene" then deletedScene = deletedScene + 1 end end
+        return I3D_RELEASES[load.id], deletedScene, cargoOf(v, 1) == nil, v.palletDepotGoodsNodes == nil
+    """)
+    eq(r, (1, 1, True, True), "CARGO-003 a model that arrives after its request was dropped is deleted, released and not drawn")
+
+
+@test
 def visual_only_layers():
     g = game()
     r = g.run("""

@@ -36,3 +36,13 @@ two zips it is released as. Everything here can be read from the files in the re
 - **PKG-030** CI builds and releases the same mod under two zip names: `FS25_LogisticsHub` (the new name) and
   `FS25_PalletDepot` (the old name, which savegames that already have the mod need).
 - **PKG-031** The mod stays within GIANTS' ModHub limits: every script is at most 0.5 MB.
+
+## Windows and files
+- **PKG-040** The three windows' GUI files (`gui/PalletDepotOverview.xml`, `gui/PalletDepotSpawn.xml`,
+  `gui/PalletDepotSchedule.xml`) use, besides the game's own styles, only the mod's styles (`pd...`) defined in
+  `gui/PalletDepotOverviewProfiles.xml`, where every `pd...` style a style extends is defined too; every `onClick`
+  of a window names a function of its script (PalletDepotOverview, PalletDepotSpawnDialog,
+  PalletDepotScheduleDialog).
+- **PKG-041** Every file inside the mod that the models and the scripts name exists: the textures and shaders of the
+  `.i3d` files (paths relative to the model), and the GUI files, window icons (`textures/ui_*.dds`,
+  `icon_palletDepot_clear.dds`), own pallet files and material carriers the scripts load.

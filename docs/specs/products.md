@@ -11,14 +11,15 @@ product, and products of mods or packs that are not loaded are left out, so a hu
 - **PROD-003** A hub's total stock is the sum of its fill levels.
 
 ## Line names
-- **PROD-010** Once a hub's production point has loaded successfully, every line is named after its product: the
-  title of its primary product fill type, else of its first output. A line whose product has no title keeps its
-  name; lines of other production points and of a hub that failed to load keep theirs.
+- **PROD-010** Once a hub's production point (loaded with this mod's environment, or its building's custom environment
+  is this mod's name) has loaded successfully, every line is named after its product: the title of its primary product
+  fill type, else of its first output. A line whose product has no title keeps its name; lines of other production
+  points and of a hub that failed to load keep theirs.
 
 ## Products that are not loaded
-- **PROD-020** Before a hub's production point reads its XML, every line whose product (first output) the game
-  does not know, or knows but without a pallet, is removed from the XML. Other production points' XML is not
-  touched.
+- **PROD-020** Before a production point loaded with this mod's environment (a hub) reads its XML, every line whose
+  product (first output) the game does not know, or knows but without a pallet, is removed from the XML. Other
+  production points' XML is not touched.
 - **PROD-021** When at least one line was removed, the storage capacities of unknown products are removed too, the
   fill type lists of the unload trigger and of the pallet triggers keep only known products, and the log says
   "Pallet Depot: <n> products skipped (FedMods packs or DLCs not loaded, or no pallet)". When nothing was
