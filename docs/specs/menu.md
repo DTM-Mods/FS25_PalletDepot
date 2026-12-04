@@ -12,9 +12,10 @@ changed.
   what it takes in) or that the hub has in stock. When that would leave no line, every line is shown.
 - **MENU-003** Production points that are not hubs, or that miss one of the tables the menu reads, are shown as the
   game shows them.
-- **MENU-004** The shortened lists are made again when another hub is selected (a building that is not a hub in
-  between does not count), when the button is used, when the menu opens and when a list reloads and the last copy
-  is more than 1 second old; a list reload keeps the same products list so the selected row does not move.
+- **MENU-004** The shortened lists are made again when a hub is selected after another building (another hub, or a
+  building that is not a hub, even when the same hub is selected again after it), when the button is used, when
+  the menu opens and when a list reloads and the last copy is more than 1 second old; a list reload keeps the same
+  products list so the selected row does not move.
 - **MENU-005** A list function the menu calls from inside another one is not shortened twice. If a list function
   stops with an error, the hub gets its own tables back on the next frame and the log says so once.
 

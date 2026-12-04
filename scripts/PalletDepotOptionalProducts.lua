@@ -45,8 +45,14 @@ function PalletDepotOptionalProducts.filterLists(xmlFile, path)
     end)
 end
 
+-- loaded with this mod's environment, or a hub by the shared rule (its building's environment or config file path;
+-- the game sets owningPlaceable before it loads the production point)
+function PalletDepotOptionalProducts.isDepot(productionPoint, customEnvironment)
+    return customEnvironment == PalletDepotOptionalProducts.modName or PalletDepot.isDepot(productionPoint)
+end
+
 function PalletDepotOptionalProducts.load(productionPoint, superFunc, components, xmlFile, key, customEnvironment, ...)
-    if customEnvironment == PalletDepotOptionalProducts.modName then
+    if PalletDepotOptionalProducts.isDepot(productionPoint, customEnvironment) then
         local skipped = PalletDepotOptionalProducts.removeUnknown(xmlFile, key .. ".productions.production",
             ".outputs.output(0)#fillType")
         if skipped > 0 then

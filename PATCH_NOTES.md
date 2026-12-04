@@ -1,3 +1,10 @@
+# 1.6.1.1 - 2026-12-04 - Supply time, fresh lists, hubs found by their path
+
+- Fixed: the Logistics page's Supply column counted a line's cycles per hour as if a month had one day. The game's cycles per hour are for one day per month and run slower with more days, so at 3 days per month the column showed a third of the real time. It now divides by the days per month.
+- Fixed: in the game's productions menu, selecting a hub, then a building that is not a hub, then the same hub again kept the hub's old shortened lists. Selecting a hub after any other building now makes them again.
+- Fixed: a hub recognized only by its config file path (not by its mod environment) kept "Stored product" as its line names and loaded the lines of FedMods / DLC products that aren't there. Line names and the product check now use the same hub rule as the rest of the mod.
+- Offline tests for each fix. Untested in game.
+
 # 1.6.1.0 - 2026-11-20 - Skewed cargo on depot pallets
 
 - Fixes the skewed / sheared goods on depot pallets for barrel, bucket, butter, canola oil, cement bags, cheese, chocolate, egg boxes, lettuce, potato chips, prefab walls, silage additive, soup cans, strawberries, tomatoes and wool (the game's pallets whose goods are one skinned piece placed by bones). Planks keep their 1.5.6.0 fit; goat milk is left as it was (it never comes out of a depot).

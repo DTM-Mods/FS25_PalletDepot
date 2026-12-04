@@ -145,7 +145,7 @@ def when_the_lists_are_made_again():
     eq(r[3], "cheese flour", "MENU-004 a reload keeps the same products list")
     eq(r[4], "flour egg", "MENU-004 selecting another hub and back makes the lists again")
     eq(r[5:7], ("5 8", 1), "MENU-004 opening the menu reads everything again (the game's onFrameOpen still runs)")
-    eq(r[7], "cheese flour", "MENU-004 a building that is no hub in between does not count as another selection")
+    eq(r[7], "flour egg", "MENU-004 a building that is no hub in between counts: back on the same hub, the lists are made again")
 
 
 @test

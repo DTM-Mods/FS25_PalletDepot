@@ -157,6 +157,8 @@ local function needsAttention(production)
     return production.status == status.MISSING_INPUTS or production.status == status.NO_OUTPUT_SPACE
 end
 
+-- cycles per hour as the game gives them: for one day per month ("per ingame hour per day (==month)", the
+-- production XML schema); the game runs them at timeAdjustment, so per in-game hour they are this / days per month
 local function cyclesPerHour(production)
     if production.cyclesPerHour ~= nil then
         return production.cyclesPerHour
@@ -389,11 +391,12 @@ function PalletDepotOverview:getSupply(facility, production)
     if production.status ~= ProductionPoint.PROD_STATUS.RUNNING then
         return cell("-", COLOR.dim)
     end
+    local daysPerMonth = math.max(g_currentMission.missionInfo.plannedDaysPerPeriod or 1, 1)
     local perHour = {}
     for _, other in ipairs(facility.productions) do
         if other.status == ProductionPoint.PROD_STATUS.RUNNING then
             for _, input in ipairs(other.inputs or {}) do
-                perHour[input.type] = (perHour[input.type] or 0) + (input.amount or 0) * cyclesPerHour(other)
+                perHour[input.type] = (perHour[input.type] or 0) + (input.amount or 0) * cyclesPerHour(other) / daysPerMonth
             end
         end
     end

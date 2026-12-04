@@ -324,21 +324,30 @@ def supply():
             local off = cell(d, findRow(d, function(r) return r.production ~= nil and r.production.id == "d" end), 3)
             return t, c[1], c[2], n, off
         end
-        local a = {supply(100)}           -- 20 L/h of flour (two lines): 5 h
-        local b = {supply(400)}           -- 20 h
-        local c = {supply(4000)}          -- 200 h = 8.3 d
-        local m = {supply(40000)}         -- 2000 h = 83.3 d = 27.8 months of 3 days
+        -- 3 days per month: two lines of 10 L at 1 cycle per hour use 20 L per hour at one day per month, 20 / 3 per in-game hour
+        local a = {supply(20)}            -- 3 h
+        local b = {supply(120)}           -- 18 h
+        local c = {supply(1600)}          -- 240 h = 10.0 d
+        local m = {supply(16000)}         -- 2400 h = 100 d = 33.3 months of 3 days
+        g_currentMission.missionInfo.plannedDaysPerPeriod = 1
+        local one = {supply(20)}          -- one day per month: 20 L per hour, 1 h
+        g_currentMission.missionInfo.plannedDaysPerPeriod = 3
         pp.productions[2].cyclesPerHour = nil
         pp.productions[2].cyclesPerMinute = 1 / 60
-        local pm = {supply(100)}
-        return a[1], a[2], a[3], a[4], a[5], b[1], b[3], c[1], m[1], pm[1]
+        local pm = {supply(20)}
+        pp.productions[2].cyclesPerMinute = nil
+        pp.productions[2].cyclesPerMonth = 24
+        local pmo = {supply(20)}
+        return a[1], a[2], a[3], a[4], a[5], b[1], b[3], c[1], m[1], pm[1], one[1], pmo[1]
     """)
-    eq(r[:3], ("5.0 h", 0.95, 0.32), "OVW-031 hours under 12 in red, counted at the use of all running lines")
+    eq(r[:3], ("3.0 h", 0.95, 0.32), "OVW-031 hours under 12 in red, counted at the use of all running lines per in-game hour")
     eq(r[3:5], ("N/A", "-"), "OVW-031 'N/A' for a line that uses nothing, '-' for one that is not running")
-    eq(r[5:7], ("20.0 h", 0.6), "OVW-031 under 24 hours orange")
-    eq(r[7], "8.3 d", "OVW-031 days under 30 days")
-    eq(r[8], "27.8 mo", "OVW-031 months of the game's days per month")
-    eq(r[9], "5.0 h", "OVW-031 cycles per minute count too")
+    eq(r[5:7], ("18.0 h", 0.6), "OVW-031 under 24 hours orange")
+    eq(r[7], "10.0 d", "OVW-031 days under 30 days")
+    eq(r[8], "33.3 mo", "OVW-031 months of the game's days per month")
+    eq(r[9], "3.0 h", "OVW-031 cycles per minute count too, divided by the days per month")
+    eq(r[10], "1.0 h", "OVW-031 at one day per month the game's cycles per hour are per in-game hour")
+    eq(r[11], "3.0 h", "OVW-031 cycles per month count too: per month / 24, divided by the days per month")
 
 
 @test

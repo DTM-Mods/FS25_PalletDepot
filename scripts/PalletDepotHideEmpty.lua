@@ -143,8 +143,8 @@ local function buildSnapshot(productionPoint, now, productions)
     return snapshot
 end
 
--- filtered copies of the tables, rebuilt only when forced (button), when another depot gets selected, or when a
--- list starts a full reload, never while a list draws its rows, so row counts and contents come from one copy.
+-- filtered copies of the tables, rebuilt only when forced (button), when a depot gets selected after another
+-- building (a depot or not), or when a list starts a full reload, never while a list draws its rows, so row counts and contents come from one copy.
 -- The products copy is kept on a list reload, so the products list's rows never shift under the selection
 local function getSnapshot(productionPoint, force)
     local snapshot = PalletDepotHideEmpty.snapshots[productionPoint]
@@ -173,6 +173,8 @@ local function wrap(name, originalFunc)
         end
         local productionPoint = getSelectedDepot(frame)
         if productionPoint == nil then
+            -- another building is selected: the next hub selected, even the same one again, gets new copies
+            PalletDepotHideEmpty.lastSelected = nil
             return originalFunc(frame, ...)
         end
 

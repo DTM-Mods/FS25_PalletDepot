@@ -64,12 +64,20 @@ def lines_named_after_products():
         ProductionPoint.load(other, {}, {}, "placeable.productionPoint", "FS25_X")
         -- a hub found by its building, loaded with another environment
         local byPlaceable = point(true)
-        ProductionPoint.load(byPlaceable, {}, {}, "k", "FS25_X")
+        ProductionPoint.load(byPlaceable, {}, newProductionXML({}), "k", "FS25_X")
+        -- a hub found only by its config file path (another environment everywhere)
+        local byPath = point(false)
+        byPath.owningPlaceable.configFileName = "/mods/FS25_PalletDepot/placeables/depot_food.xml"
+        ProductionPoint.load(byPath, {}, newProductionXML({}), "k", "FS25_X")
+        local otherPath = point(false)
+        otherPath.owningPlaceable.configFileName = "/mods/FS25_X/placeables/factory.xml"
+        ProductionPoint.load(otherPath, {}, {}, "k", "FS25_X")
         LOAD_SUCCESS = false
         local failed = point(true)
         local result = ProductionPoint.load(failed, {}, newProductionXML({}), "k", "FS25_PalletDepot")
         return ok, hub.productions[1].name, hub.productions[2].name, hub.productions[3].name, hub.productions[4].name,
-            other.productions[1].name, byPlaceable.productions[2].name, result, failed.productions[1].name
+            other.productions[1].name, byPlaceable.productions[2].name, result, failed.productions[1].name,
+            byPath.productions[2].name, otherPath.productions[2].name
     """)
     eq(r[0], True, "PROD-010 the load result is passed on")
     eq(r[1], "Cheese", "PROD-010 named after the primary product")
@@ -80,6 +88,8 @@ def lines_named_after_products():
     eq(r[6], "Flour", "PROD-010 a hub is also found by its building")
     eq(r[7], False, "PROD-010 a failed load is passed on")
     eq(r[8], "Stored product", "PROD-010 a hub that failed to load keeps its names")
+    eq(r[9], "Flour", "PROD-001 PROD-010 a hub found only by its config file path is named too")
+    eq(r[10], "Stored product", "PROD-010 another mod's building with another path keeps its names")
 
 
 HUB_XML = """
@@ -144,3 +154,21 @@ def nothing_removed_nothing_changed():
     """)
     eq(r[:3], ("CHEESE FLOUR OTHER", 0, 0), "PROD-021 nothing removed: nothing else changes, no log line")
     eq(r[3:], ("FEDBUTTER", 0), "PROD-020 other production points' XML is not touched")
+
+
+@test
+def unknown_products_removed_from_a_hub_found_by_its_path():
+    game = Game()
+    r = game.run(HUB_XML + """
+        local hubPoint = {owningPlaceable = {customEnvironment = "FS25_X", configFileName = "/mods/FS25_PalletDepot/placeables/depot_food.xml"}}
+        local xml = newProductionXML(values({"CHEESE", "FEDBUTTER", "FLOUR"}))
+        ProductionPoint.load(hubPoint, {}, xml, k, "FS25_X")
+        local hubLine = PRODUCTION_XML_SEEN[k .. ".productions.production(1).outputs.output(0)#fillType"]
+        local otherPoint = {owningPlaceable = {customEnvironment = "FS25_X", configFileName = "/mods/FS25_X/placeables/factory.xml"}}
+        local other = newProductionXML(values({"CHEESE", "FEDBUTTER"}))
+        ProductionPoint.load(otherPoint, {}, other, k, "FS25_X")
+        return hubLine, #xml.removed > 0, #other.removed
+    """)
+    eq(r[0], "FLOUR", "PROD-001 PROD-020 a hub found only by its config file path loses its unknown lines")
+    eq(r[1], True, "PROD-020 its XML was changed")
+    eq(r[2], 0, "PROD-020 another mod's building with another path is not touched")

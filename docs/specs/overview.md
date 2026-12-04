@@ -44,7 +44,9 @@ Changes go through the game's own events, so they work in multiplayer.
   out, a building whose lines are all hidden is left out, and a building without lines reads "No active
   productions". "Hide inactive" is saved in the player's own settings (see FARM-040).
 - **OVW-031** Supply: "-" for a line that is not running; else the hours until its first input runs out at the use
-  of all running lines of the building: "N/A" when it uses nothing, "<h> h" (one decimal) under 24 hours (red under
+  of all running lines of the building per in-game hour (a line's cycles per hour, or per minute times 60, or per
+  month divided by 24, are the game's rates for one day per month, so they are divided by the days per month):
+  "N/A" when it uses nothing, "<h> h" (one decimal) under 24 hours (red under
   12, else orange), "<d> d" under 30 days, else "<m> mo" counted in months of the game's days per month.
 - **OVW-032** Output: "Storing" for a product set to Storing (or Production Storage Control's own Storing, or any
   product of a building without pickup lanes that is kept), "Spawning" in orange for a kept product that comes out

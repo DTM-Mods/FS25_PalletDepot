@@ -7,10 +7,10 @@
 PalletDepotLineNames = {}
 PalletDepotLineNames.modName = g_currentModName
 
+-- loaded with this mod's environment, or a hub by the shared rule (its building's environment or config file path;
+-- the game sets owningPlaceable before it loads the production point)
 function PalletDepotLineNames.isDepot(productionPoint, customEnvironment)
-    local placeable = productionPoint.owningPlaceable
-    return customEnvironment == PalletDepotLineNames.modName
-        or (placeable ~= nil and placeable.customEnvironment == PalletDepotLineNames.modName)
+    return customEnvironment == PalletDepotLineNames.modName or PalletDepot.isDepot(productionPoint)
 end
 
 function PalletDepotLineNames.productFillType(production)
