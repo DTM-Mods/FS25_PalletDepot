@@ -179,10 +179,17 @@ def result_messages():
         h2.palletSpawner:run(PalletSpawner.RESULT_ERROR_LOADING_PALLET)
         return a[1].kind, a[1].text, a[2].kind, a[2].text, #limit, limit[1].kind, limit[1].text, NOTIFICATIONS[1].text, #NOTIFICATIONS
     """)
-    eq(r[:2], ("OK", "1 pallets of Carrot bags (1,000 L) spawned at Hub"), "SPAWN-030 what came out")
+    eq(r[:2], ("OK", "1 pallet of Carrot bags (1,000 L) spawned at Hub"), "SPAWN-030 what came out: one pallet")
     eq(r[2:4], ("CRITICAL", "Hub: no free space at the pickup lanes for Carrot bags"), "SPAWN-030 no free space, critical")
     eq(r[4:7], (1, "CRITICAL", "Pallet limit reached: no more pallets can be spawned"), "SPAWN-030 the pallet limit, once")
     eq(r[7:], ("Carrot bags: the pallet could not be loaded", 1), "SPAWN-030 a pallet that could not be loaded")
+    r = game().run("""
+        local hub = hubPoint({[5] = 3000})
+        PalletDepotSpawn.request(hub, 5, 1000, 1, 2)
+        hub.palletSpawner:run()
+        return NOTIFICATIONS[1].kind, NOTIFICATIONS[1].text, #NOTIFICATIONS
+    """)
+    eq(r, ("OK", "2 pallets of Carrot bags (2,000 L) spawned at Hub", 1), "SPAWN-030 what came out: pallets")
 
 
 @test

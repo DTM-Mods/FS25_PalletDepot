@@ -14,7 +14,7 @@
 --                Enter changes the selected setting, Backspace back
 -- Space exports a CSV, Esc closes. Spawn goods opens our own spawn window (scripts/PalletDepotSpawnDialog.lua) for
 -- the selected production. Changes go through the game's own events, so they work in multiplayer. Depots only
--- list stocked products (they have up to 184).
+-- list stocked products (they have up to 201).
 
 PalletDepotOverview = {}
 local PalletDepotOverview_mt = Class(PalletDepotOverview, MessageDialog)
@@ -166,6 +166,20 @@ local function cyclesPerHour(production)
         return production.cyclesPerMinute * 60
     elseif production.cyclesPerMonth ~= nil then
         return production.cyclesPerMonth / 24
+    end
+    return 0
+end
+
+-- running costs per hour as the game gives them: like the cycles, for one day per month ("Costs per ingame hour if
+-- this production is enabled per day (==month)", the production XML schema) and charged at timeAdjustment, so a
+-- month (24 x days per month hours) costs 24 x this whatever the days per month
+local function costsPerHour(production)
+    if production.costsPerActiveHour ~= nil then
+        return production.costsPerActiveHour
+    elseif production.costsPerActiveMinute ~= nil then
+        return production.costsPerActiveMinute * 60
+    elseif production.costsPerActiveMonth ~= nil then
+        return production.costsPerActiveMonth / 24
     end
     return 0
 end
@@ -380,7 +394,7 @@ function PalletDepotOverview:getFinances(facility)
     end
     for _, production in ipairs(facility.productions) do
         if isEnabled(production) then
-            costs = costs + (production.costsPerActiveHour or 0) * 24 * daysPerMonth
+            costs = costs + costsPerHour(production) * 24
         end
     end
     return value, costs

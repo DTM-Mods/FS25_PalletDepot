@@ -1,3 +1,11 @@
+# 1.6.1.2 - 2026-12-04 - Running costs per month, "1 pallet"
+
+- Fixed: the Finances page (and the CSV export) multiplied each line's running costs by the days per month. Like the cycles per hour (1.6.1.1), the game's running costs per hour are for one day per month and are charged slower with more days, so a month always costs 24 times the hourly rate. At 3 days per month the page showed three times the real costs. Daily upkeep is still counted per day.
+- Fixed: one pallet now reads "1 pallet" in the spawn message, the pallet limit and pickup lane warnings and the number line of the Spawn goods window (was "1 pallets").
+- The pallet setting's description lists all three own pallet sizes (1,000, 2,500 and 5,000 L).
+- Cleanup: two code branches that could never run (a size-0 pallet in the Spawn goods window, a non-hub check inside the hub-only pallet code) are gone; stale comments (key D, product counts) fixed. README: version, product counts (201 / 83) and the Highlands Fishing pack; ModHub sheet version.
+- Offline tests for each fix. Untested in game.
+
 # 1.6.1.1 - 2026-12-04 - Supply time, fresh lists, hubs found by their path
 
 - Fixed: the Logistics page's Supply column counted a line's cycles per hour as if a month had one day. The game's cycles per hour are for one day per month and run slower with more days, so at 3 days per month the column showed a third of the real time. It now divides by the days per month.

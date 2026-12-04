@@ -251,8 +251,9 @@ def finances_page():
         return title, v, c, n, costColor[1], netColor[1], hv, hn, hubNetColor[2]
     """)
     eq(r[0], "Finances", "OVW-025 the page")
-    # bakery: outputs bread 950 L x 2 + eggs 0; costs 30 x 3 days + bread 2/h x 24 x 3 (cake is off)
-    eq(r[1:4], ("$1,900", "$234 / month", "$1,666"), "OVW-025 value, running costs per month and net")
+    # bakery: outputs bread 950 L x 2 + eggs 0; costs 30 x 3 days + bread 2/h x 24 (cake is off; the game's costs
+    # per hour are for one day per month, so a month costs 24 hours' worth whatever the days per month)
+    eq(r[1:4], ("$1,900", "$138 / month", "$1,762"), "OVW-025 value, running costs per month and net")
     eq(r[4:6], (0.95, 0.35), "OVW-025 costs red, a positive net green")
     eq(r[6:8], ("$475,300", "$475,300"), "OVW-025 a hub's stock value (cheese 100 x 3 + eggs 950,000 x 0.5)")
     eq(r[8], 0.82, "OVW-025 net green at or above zero")
@@ -265,7 +266,36 @@ def finances_page():
         local n, color = cell(d, b, 3)
         return n, color[1]
     """)
-    eq(r, ("$-214", 0.95), "OVW-025 a net below zero in red")
+    eq(r, ("$-118", 0.95), "OVW-025 a net below zero in red")
+    g = game()
+    r = g.run("""
+        local function costs()
+            local d = open()
+            key(d, "MENU_PAGE_PREV")
+            local b = findRow(d, function(r) return r.facility ~= nil and r.facility.title == "bakery" end)
+            local c = cell(d, b, 2)
+            d:close()
+            return c
+        end
+        bakery.owningPlaceable.getDailyUpkeep = function() return 0 end
+        g_currentMission.missionInfo.plannedDaysPerPeriod = 1
+        local one = costs()
+        g_currentMission.missionInfo.plannedDaysPerPeriod = 12
+        local twelve = costs()
+        local bread = bakery.productionsIdToObj.bread
+        bread.costsPerActiveHour = nil
+        bread.costsPerActiveMinute = 0.5
+        local perMinute = costs()
+        bread.costsPerActiveMinute = nil
+        bread.costsPerActiveMonth = 720
+        local perMonth = costs()
+        bakery.owningPlaceable.getDailyUpkeep = function() return 30 end
+        local upkeep = costs()
+        return one, twelve, perMinute, perMonth, upkeep
+    """)
+    eq(r[:2], ("$48 / month", "$48 / month"), "OVW-025 a line's running costs per month do not grow with the days per month")
+    eq(r[2:4], ("$720 / month", "$720 / month"), "OVW-025 costs per active minute x 60 x 24, or per active month")
+    eq(r[4], "$1,080 / month", "OVW-025 daily upkeep times the days per month (30 x 12) plus the line's costs")
 
 
 @test
@@ -746,7 +776,7 @@ def csv_export():
           "OVW-070 an input row, quotes doubled: %s" % lines[1:4])
     check('"North Hub","3/3","Output","Cheese","100","1000000","0.01","","",""' in lines, "OVW-070 a hub's stocked output")
     check(not any('"North Hub","3/3","Output","Flour"' in l for l in lines), "OVW-070 a hub's empty products left out")
-    check('"The ""Best"" Bakery","1/2","Finances","","","","","1900","234","1666"' in lines, "OVW-070 the Finances row")
+    check('"The ""Best"" Bakery","1/2","Finances","","","","","1900","138","1762"' in lines, "OVW-070 the Finances row")
     eq(info, "Exported to:\n/profile/modSettings/PalletDepot/productions_Y03_P11_D02.csv", "OVW-070 the window says where")
     eq(folder, True, "OVW-070 the folder is created")
 

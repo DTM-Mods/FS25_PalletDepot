@@ -1,8 +1,8 @@
 -- Logistics Hub: spawn goods from a production's storage onto pallets at its pickup lanes (our own code; the window
 -- is scripts/PalletDepotSpawnDialog.lua).
 --
--- The player picks a product in stock, a pallet (the production's own pallet of that product, or our 1,000 L or
--- 5,000 L version of it), the farm that gets the pallets, how many, and whether a last part-filled pallet takes the
+-- The player picks a product in stock, a pallet (our own 1,000 L, 2,500 L or 5,000 L pallet, with the product's
+-- look), the farm that gets the pallets, how many, and whether a last part-filled pallet takes the
 -- rest or only full pallets come out. The server checks the request, spawns the pallets one after another through the
 -- building's own pallet spawner (PalletSpawner, base game) and moves the liters from the storage onto each pallet. Problems (no free space, pallet limit) and the
 -- result are reported to the player who asked.
@@ -21,14 +21,14 @@ end
 
 -- --- what can be spawned (server and clients) ------------------------------------------------------------
 
--- every pallet that product can go on in this production: {size = 0 | 1000 | 5000, capacity = liters}; 0 is the
--- product's pallet in its normal size, 1000 / 5000 the same pallet holding that much (our plain pallet if it has none)
+-- every pallet that product can go on in this production: {size = 1000 | 2500 | 5000, capacity = liters}, the
+-- product's look on our own pallet holding that much; only at a hub
 function PalletDepotSpawn.getPallets(productionPoint, fillTypeIndex)
     local pallets = {}
     if productionPoint.palletSpawner == nil then
         return pallets
     end
-    -- the product's normal pallet (size 0) is not offered (1.3.0.3): it duplicated our 1,000 / 5,000 L entries
+    -- the product's normal pallet (size 0) is not offered (1.3.0.3): it duplicated our own pallets' entries
     -- our pallets take any product, and only in the depots (1.3.0.5)
     if PalletDepot.isDepot(productionPoint) then
         for _, size in ipairs(PalletDepotPallets.SIZES) do
@@ -109,7 +109,7 @@ function PalletDepotSpawn.spawn(productionPoint, fillTypeIndex, size, farmId, co
     end
     local pallet = nil
     if capacity ~= nil then
-        -- 1,000 / 5,000 L: the product's own pallet with that capacity (PalletDepotPalletMass sets it when it spawns)
+        -- 1,000 / 2,500 / 5,000 L: the product's own pallet with that capacity (PalletDepotPalletMass sets it when it spawns)
         pallet = size > 0 and PalletDepotPallets.getSizedPallet(productionPoint, fillTypeIndex, size)
             or PalletDepotPallets.getGamePallets(productionPoint)[fillTypeIndex]
     end
@@ -183,7 +183,10 @@ end
 function PalletDepotSpawn.showResult(productionPoint, fillTypeIndex, code, spawned, liters)
     local product = g_fillTypeManager:getFillTypeTitleByIndex(fillTypeIndex) or "?"
     local site = productionPoint.getName ~= nil and productionPoint:getName() or ""
-    if spawned > 0 then
+    if spawned == 1 then
+        g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_OK,
+            string.format(text("pdo_spawnDoneOne"), product, g_i18n:formatNumber(liters, 0), site))
+    elseif spawned > 1 then
         g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_OK,
             string.format(text("pdo_spawnDone"), spawned, product, g_i18n:formatNumber(liters, 0), site))
     end

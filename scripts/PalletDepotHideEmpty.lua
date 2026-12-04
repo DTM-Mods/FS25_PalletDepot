@@ -1,6 +1,6 @@
 -- Pallet Depot: shorten the production menu's lists for a depot.
 --
--- A depot stores up to 186 products, so the "Incoming materials" / "Outgoing products" sections of the production
+-- A depot stores up to 201 products, so the "Incoming materials" / "Outgoing products" sections of the production
 -- menu's details list are mostly 0 L rows, and the products (production lines) list shows every product. Both lists
 -- are built from the production point's tables, so while the menu functions that build them run for a depot, the
 -- tables are swapped for filtered copies, then restored:

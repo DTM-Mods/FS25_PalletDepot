@@ -27,7 +27,8 @@ them (`scripts/PalletDepotPallets.lua`).
 
 ## The pallet setting
 - **PAL-020** Each production has a pallet setting: 0 (the game's or the mod's pallets, the default), 1,000, 2,500
-  or 5,000 L. Any other value is stored as 0.
+  or 5,000 L. Any other value is stored as 0. The setting's description (`pdo_setPalletDesc`, English and German)
+  names each of the three sizes.
 - **PAL-021** At a hub with a size set, every product of the hub spawns on the own pallet of that size, both when it
   comes out by itself and from Spawn goods (the production's table of automatically spawned products and the
   spawner's table). Products set to Storing stay out of the automatic table (see STORE-001).

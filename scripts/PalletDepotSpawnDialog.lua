@@ -236,13 +236,9 @@ end
 function PalletDepotSpawnDialog:getPalletLook()
     local product, pallet = self:getProduct(), self:getPallet()
     local filename
+    -- the window offers only the own pallets (SPAWN-001), never the game's pallet (size 0)
     if product ~= nil and pallet ~= nil then
-        if pallet.size == 0 then
-            local entry = PalletDepotPallets.getGamePallets(self.productionPoint)[product.fillType]
-            filename = entry ~= nil and entry.filename or nil
-        else
-            filename = PalletDepotPallets.getProductPalletFile(self.productionPoint, product.fillType)
-        end
+        filename = PalletDepotPallets.getProductPalletFile(self.productionPoint, product.fillType)
     end
     local item = filename ~= nil and g_storeManager ~= nil and g_storeManager:getItemByXMLFilename(filename) or nil
     local image = item ~= nil and item.imageFilename or nil
@@ -324,7 +320,8 @@ function PalletDepotSpawnDialog:populateCellForItemInSection(list, section, inde
         if max < 1 then
             value = text("pdo_spawnNotEnough")
         else
-            value = string.format(text("pdo_spawnCountValue"), self.count, max)
+            value = max == 1 and string.format(text("pdo_spawnCountValueOne"), self.count)
+                or string.format(text("pdo_spawnCountValue"), self.count, max)
             detail = liters(self:getAmount()) .. " L"
         end
         showBar = max > NUM_SEGMENTS
@@ -417,13 +414,18 @@ end
 function PalletDepotSpawnDialog:getWarning()
     local allowed = palletsAllowed(self.count)
     if allowed < self.count then
+        if allowed == 1 then
+            return text("pdo_spawnWarnLimitOne")
+        end
         return string.format(text("pdo_spawnWarnLimit"), allowed)
     end
     local standing = 0
     for _ in pairs(self.lanePallets or {}) do
         standing = standing + 1
     end
-    if standing > 0 then
+    if standing == 1 then
+        return text("pdo_spawnWarnLanesOne")
+    elseif standing > 1 then
         return string.format(text("pdo_spawnWarnLanes"), standing)
     end
     return nil

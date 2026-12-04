@@ -34,9 +34,10 @@ Changes go through the game's own events, so they work in multiplayer.
 
 ## Finances page
 - **OVW-025** Each building shows its stock value (its outputs' liters times their price per liter), its running
-  costs per month in red with " / month" (daily upkeep times the days per month, plus the running costs per hour
-  of every line that is on times 24 times the days per month) and the net (value minus costs) in green, or red when
-  below zero.
+  costs per month in red with " / month" (daily upkeep times the days per month, plus the running costs of every
+  line that is on: its costs per active hour, or per minute times 60, or per month divided by 24, times 24; like
+  the cycles in OVW-031 these are the game's rates for one day per month, so a month costs the same whatever the
+  days per month) and the net (value minus costs) in green, or red when below zero.
 
 ## Logistics page
 - **OVW-030** One row per line: name, "<stored> / <capacity> L" of its product, supply, output, destination and

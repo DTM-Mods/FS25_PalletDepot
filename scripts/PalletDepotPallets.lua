@@ -184,20 +184,17 @@ function PalletDepotPallets.apply(productionPoint)
     end
     local gameOutputs = productionPoint.palletDepotOutputPallets or {}
 
-    -- our 1,000 / 5,000 L pallets only in the depots (1.3.0.5); every other production keeps the game's pallets
+    -- our 1,000 / 2,500 / 5,000 L pallets only in the depots (1.3.0.5), for every product; every other production
+    -- keeps the game's pallets
     local size = PalletDepot.isDepot(productionPoint) and PalletDepotPallets.get(productionPoint) or 0
     local spawnerMap = copy(productionPoint.palletDepotSpawnerPallets)
     local outputMap = copy(gameOutputs)
     if size > 0 then
-        local isDepot = PalletDepot.isDepot(productionPoint)
         for fillType in pairs(productionPoint.outputFillTypeIds or {}) do
-            -- other productions keep products without a pallet off pallets
-            if isDepot or gameOutputs[fillType] ~= nil then
-                local pallet = PalletDepotPallets.getSizedPallet(productionPoint, fillType, size)
-                if pallet ~= nil then
-                    spawnerMap[fillType] = pallet
-                    outputMap[fillType] = pallet
-                end
+            local pallet = PalletDepotPallets.getSizedPallet(productionPoint, fillType, size)
+            if pallet ~= nil then
+                spawnerMap[fillType] = pallet
+                outputMap[fillType] = pallet
             end
         end
     end

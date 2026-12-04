@@ -144,6 +144,10 @@ def setting_values():
         return default, unpack(out)
     """)
     eq(r, (0, 1000, 2500, 5000, 0, 0), "PAL-020 default 0; 1,000 / 2,500 / 5,000; anything else is 0")
+    desc = [t for t in ET.parse(ROOT / "modDesc.xml").getroot().findall("l10n/text") if t.get("name") == "pdo_setPalletDesc"][0]
+    for size in SIZES:
+        check("{:,}".format(size) in desc.findtext("en"), "PAL-020 the setting's description names %d L" % size)
+        check("{:,}".format(size).replace(",", ".") in desc.findtext("de"), "PAL-020 the German description names %d L" % size)
 
 
 @test

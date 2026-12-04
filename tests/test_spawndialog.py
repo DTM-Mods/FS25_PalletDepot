@@ -187,7 +187,10 @@ def what_it_shows():
         local cheese = text(d, 5, "value")
         key(d, "MENU_ACCEPT")                           -- flour: 5,000 L divide evenly
         local even = text(d, 3, "detail")
-        return a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], fullOnly, otherFarm, cheese, even
+        select(d, 2) key(d, "MENU_ACCEPT") key(d, "MENU_ACCEPT")    -- flour on 5,000 L pallets: one possible
+        local onlyOne = text(d, 5, "value")
+        return a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], fullOnly, otherFarm, cheese, even, onlyOne,
+            text(d, 2, "value")
     """)
     eq(r[:3], ("Carrot bags", "12,345 L in stock", "Product"), "DLG-020 the product line")
     eq(r[3:5], ("Pallet of 1,000 L", "1,000 L per pallet"), "DLG-020 the pallet line")
@@ -198,6 +201,7 @@ def what_it_shows():
     eq(r[11], "", "DLG-020 another farm is not 'Your farm'")
     eq(r[12], "Not enough in stock for a full pallet", "DLG-020 no full pallet")
     eq(r[13], "", "DLG-020 no rest: no partial detail")
+    eq(r[14:], ("1 of 1 pallet", "Pallet of 5,000 L"), "DLG-020 the number line when only one pallet is possible")
 
 
 @test
@@ -235,14 +239,26 @@ def warnings():
         OVERLAP_HITS = {pallet, truck, pallet}
         local e = open(5)
         local lanes = e.summaryWarning.text
+        local x = OVERLAPS[1].x
+        OVERLAP_HITS = {pallet, truck, node()}
+        g_currentMission.nodeToObject[OVERLAP_HITS[3]] = {isPallet = true}
+        local twoOnLanes = open(5).summaryWarning.text
         OVERLAP_HITS = {}
+        SLOTS_FREE = 1
+        local g = open(5)
+        key(g, "MENU_EXTRA_2")
+        local limitOne = g.summaryWarning.text
+        SLOTS_FREE = 1000
         local f = open(5)
-        return limit[1], limit[2], limit[3], limit[4], limit[5], lanes, OVERLAPS[1].x, f.summaryWarning.visible, f.summaryText.visible
+        return limit[1], limit[2], limit[3], limit[4], limit[5], lanes, x, f.summaryWarning.visible, f.summaryText.visible,
+            twoOnLanes, limitOne
     """)
     eq(r[:2], ("Pallet limit: only 3 more pallets can be spawned", True), "DLG-022 the pallet limit warning")
     eq(r[2:5], (True, False, "11 pallets, 11,000 L of Carrot bags for Green Acres"), "DLG-022 the summary moves up")
-    eq(r[5:7], ("1 pallets are still standing at the pickup lanes", 3), "DLG-022 pallets on the spawn places (trucks don't count)")
-    eq(r[7:], (False, True), "DLG-022 no warning: the summary in its place")
+    eq(r[5:7], ("1 pallet is still standing at the pickup lanes", 3), "DLG-022 one pallet on the spawn places (trucks don't count)")
+    eq(r[7:9], (False, True), "DLG-022 no warning: the summary in its place")
+    eq(r[9], "2 pallets are still standing at the pickup lanes", "DLG-022 pallets on the spawn places")
+    eq(r[10], "Pallet limit: only 1 more pallet can be spawned", "DLG-022 the pallet limit warning for one pallet")
 
 
 @test

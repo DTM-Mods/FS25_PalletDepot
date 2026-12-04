@@ -12,7 +12,7 @@
 
 [![Build](https://github.com/DTM-Mods/FS25_PalletDepot/actions/workflows/build.yml/badge.svg)](https://github.com/DTM-Mods/FS25_PalletDepot/actions/workflows/build.yml)
 ![Farming Simulator 25](https://img.shields.io/badge/Farming%20Simulator-25-2e7d32)
-![Version](https://img.shields.io/badge/version-1.5.8.0-1565c0)
+![Version](https://img.shields.io/badge/version-1.6.1.2-1565c0)
 ![Multiplayer](https://img.shields.io/badge/multiplayer-supported-2e7d32)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20DE-555)
 ![Upkeep](https://img.shields.io/badge/daily%20upkeep-none-555)
@@ -50,8 +50,9 @@ Both cost 50,000 and have no daily upkeep. They also take the products of:
 
 - the **FedMods** packs (standard or ProEdition)
 - the **Beans & Alpacas** pack: bananas and banana products, coffee and coffee products, and tiramisu go into Food & Drinks; alpaca goods, pigments, resin, paint buckets and fungicide go into Textiles & Goods.
+- the **Highlands Fishing** pack: fish, onion products, roof shingles and coal.
 
-With everything loaded that is up to 199 products in Food & Drinks and 81 in Textiles & Goods. Without these packs the hubs offer the base-game products.
+With everything loaded that is up to 201 products in Food & Drinks and 83 in Textiles & Goods. Without these packs the hubs offer the base-game products.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/features.jpg" alt="Features" width="100%">

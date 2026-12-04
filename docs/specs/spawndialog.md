@@ -28,13 +28,15 @@ The mod's own Spawn goods window, opened from the productions window for the sel
 - **DLG-020** The product line shows the product and "<liters> L in stock"; the pallet line "Pallet of <size> L"
   and "<size> L per pallet"; the partial line, when the stock does not divide evenly, "<rest> L stay in stock"
   (full only) or "Last pallet: <rest> L"; the farm line the farm's name and "Your farm" for the player's own; the
-  number line "<n> of <max> pallets" and the liters going out, or "Not enough in stock for a full pallet".
+  number line "<n> of <max> pallets" ("<n> of 1 pallet" when only one is possible) and the liters going out, or
+  "Not enough in stock for a full pallet".
 - **DLG-021** The summary says "1 pallet, <liters> L of <product> for <farm>" or "<n> pallets, <liters> L of
   <product> for <farm>", with "<rest> L stays in stock" or "Everything in stock goes out" below; without a full
   pallet "Not enough in stock for a full pallet" and the stock.
-- **DLG-022** Before spawning it warns "Pallet limit: only <n> more pallets can be spawned" when the game's pallet
-  limit allows fewer pallets than chosen, else "<n> pallets are still standing at the pickup lanes" when pallets
-  stand on the spawn places; with a warning the summary moves up to make room.
+- **DLG-022** Before spawning it warns "Pallet limit: only <n> more pallets can be spawned" ("only 1 more pallet
+  can be spawned" for one) when the game's pallet limit allows fewer pallets than chosen, else "<n> pallets are
+  still standing at the pickup lanes" ("1 pallet is still standing ..." for one) when pallets stand on the spawn
+  places; with a warning the summary moves up to make room.
 - **DLG-023** The number of pallets is drawn as one block per possible pallet up to 20: chosen full pallets green,
   a chosen part-filled pallet light green and as wide as its share (at least 12 %), the others gray; above 20 a
   bar shows the chosen share instead.

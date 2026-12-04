@@ -1,7 +1,7 @@
 -- Logistics Hub: Auto spawn. Ticked products of a hub keep coming out as full 5,000 L pallets at its pickup lanes.
 --
--- The Logistics page (scripts/PalletDepotOverview.lua) has a tick box per product of every Logistics Hub (key D, the
--- AUTO column) and the farm's AUTO SPAWN on/off button in its page strip (the farm setting "autoSpawn",
+-- The Logistics page (scripts/PalletDepotOverview.lua) has a tick box per product of every Logistics Hub (the AUTO
+-- column, clicked with the mouse) and the farm's AUTO SPAWN on/off button in its page strip (the farm setting "autoSpawn",
 -- PalletDepotAutoManager). A tick does not change the product's output (Storing, Distributing, Selling): while the
 -- farm's switch is on, the server spawns a group of pallets (as many full ones as the stock
 -- has, at most GROUP; the lanes take what fits) of a ticked product with at least 5,000 L in stock, through

@@ -31,7 +31,7 @@ DLG).
 
 ## Result
 - **SPAWN-030** When every pallet of a request has been tried, the player who asked is told: "<n> pallets of
-  <product> (<liters> L) spawned at <building>" when any came out, and, for the first problem met, "<building>: no
+  <product> (<liters> L) spawned at <building>" when any came out ("1 pallet of ..." for one), and, for the first problem met, "<building>: no
   free space at the pickup lanes for <product>", "Pallet limit reached: no more pallets can be spawned" or
   "<product>: the pallet could not be loaded". Problems are critical notifications.
 - **SPAWN-031** A client gets the result through a result event (production point, fill type, code as UInt8,
