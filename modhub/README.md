@@ -77,80 +77,43 @@ Sign lettering set in Inter (SIL Open Font License).
 
 ## Description German
 ```text
-
-
-Logistikzentrum: Lebensmittel und Getränke
-
-Kategorie: Produktionsstätten
-
-Preis: 50.000 €
-
-Monatliche Unterhaltskosten: keine
-
-
-
-Logistikzentrum: Textilien und Waren
-
-Kategorie: Produktionsstätten
-
-Preis: 50.000 €
-
-Monatliche Unterhaltskosten: keine
-
-
-
-Eigene Palette (1.000 L)
-
-Shopkategorie: Paletten (nicht im Shop: die Logistikzentren lagern Waren darauf aus)
-
-Preis: 600 €
-
-Kapazität: 1.000 l
-
-
-
-Eigene Palette (2.500 L)
-
-Shopkategorie: Paletten (nicht im Shop: die Logistikzentren lagern Waren darauf aus)
-
-Preis: 1.000 €
-
-Kapazität: 2.500 l
-
-
-
-Eigene Palette (5.000 L)
-
-Shopkategorie: Paletten (nicht im Shop: die Logistikzentren lagern Waren darauf aus)
-
-Preis: 1.500 €
-
-Kapazität: 5.000 l
-
-
-
-Tastenkombinationen: Rechte Umschalttaste + P öffnet das Produktionsfenster. Controller: standardmäßig keine, unter Einstellungen > Steuerung belegen.
-
-
-
-Eine Palettenhalle, die deine Produkte lagert und weitergibt: Paletten auf der Abladefläche vorne abstellen und dann je Produkt wählen, ob es im Lager bleibt, als Paletten an den Abholspuren hinten ausgegeben, an deine anderen Produktionen geliefert oder zu jeder vollen Stunde verkauft wird.
-
-
-
-Zwei Hallen mit eigenem Lager von bis zu 1.000.000 L pro Produkt:
-
-- Logistikzentrum: Lebensmittel und Getränke (grünes Schild)
-
-- Logistikzentrum: Textilien und Waren (blaues Schild)
-
-Beide nehmen auch die Produkte der FedMods-Pakete, des Beans & Alpacas Packs (Bananen, Kaffee, Alpaka-Waren, Farbe) und des Highlands Fishing Packs (Fisch, Zwiebelprodukte, Dachschindeln) an, wenn diese geladen sind; ohne sie bieten sie die Produkte des Grundspiels. Keine andere Mod nötig.
-
-
-
-Nur Paletten: Schüttgut, Feldfrüchte und Ballen werden nicht angenommen.
-
-
-
+
+Logistikzentrum: Lebensmittel und Getränke
+Kategorie: Produktionsstätten
+Preis: 50.000 €
+Monatliche Unterhaltskosten: keine
+
+Logistikzentrum: Textilien und Waren
+Kategorie: Produktionsstätten
+Preis: 50.000 €
+Monatliche Unterhaltskosten: keine
+
+Eigene Palette (1.000 L)
+Shopkategorie: Paletten (nicht im Shop: die Logistikzentren lagern Waren darauf aus)
+Preis: 600 €
+Kapazität: 1.000 l
+
+Eigene Palette (2.500 L)
+Shopkategorie: Paletten (nicht im Shop: die Logistikzentren lagern Waren darauf aus)
+Preis: 1.000 €
+Kapazität: 2.500 l
+
+Eigene Palette (5.000 L)
+Shopkategorie: Paletten (nicht im Shop: die Logistikzentren lagern Waren darauf aus)
+Preis: 1.500 €
+Kapazität: 5.000 l
+
+Tastenkombinationen: Rechte Umschalttaste + P öffnet das Produktionsfenster. Controller: standardmäßig keine, unter Einstellungen > Steuerung belegen.
+
+Eine Palettenhalle, die deine Produkte lagert und weitergibt: Paletten auf der Abladefläche vorne abstellen und dann je Produkt wählen, ob es im Lager bleibt, als Paletten an den Abholspuren hinten ausgegeben, an deine anderen Produktionen geliefert oder zu jeder vollen Stunde verkauft wird.
+
+Zwei Hallen mit eigenem Lager von bis zu 1.000.000 L pro Produkt:
+- Logistikzentrum: Lebensmittel und Getränke (grünes Schild)
+- Logistikzentrum: Textilien und Waren (blaues Schild)
+Beide nehmen auch die Produkte der FedMods-Pakete, des Beans & Alpacas Packs (Bananen, Kaffee, Alpaka-Waren, Farbe) und des Highlands Fishing Packs (Fisch, Zwiebelprodukte, Dachschindeln) an, wenn diese geladen sind; ohne sie bieten sie die Produkte des Grundspiels. Keine andere Mod nötig.
+
+Nur Paletten: Schüttgut, Feldfrüchte und Ballen werden nicht angenommen.
+
 Schild-Schrift: Inter (SIL Open Font License).
 ```
 
