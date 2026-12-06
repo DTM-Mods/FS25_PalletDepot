@@ -182,6 +182,16 @@ g_currentMission = {
     productionChainManager = {productionPoints = {}, farmIds = {}},
     nodeToObject = {},
 }
+-- the map's vehicles (pallets among them) and the prompts players can activate
+g_currentMission.vehicleSystem = {vehicles = {}}
+ACTIVATABLES = {}
+g_currentMission.activatableObjectsSystem = {
+    addActivatable = function(_, a) table.insert(ACTIVATABLES, a) end,
+    removeActivatable = function(_, a)
+        for i, x in ipairs(ACTIVATABLES) do if x == a then table.remove(ACTIVATABLES, i) return end end
+    end,
+}
+MountableObject = {MOUNT_TYPE_NONE = 0, MOUNT_TYPE_DEFAULT = 1, MOUNT_TYPE_KINEMATIC = 2, MOUNT_TYPE_DYNAMIC = 3}
 g_currentMission.economyManager = {getPricePerLiter = function(_, fillType) return PRICES[fillType] or 0 end}
 g_currentMission.slotSystem = {getCanAddLimitedObjects = function(_, kind, count) return count <= SLOTS_FREE end}
 function g_currentMission:getFarmId() return self.farmId end
@@ -418,6 +428,11 @@ function newStorage(levels, capacity)
     function storage:getFillLevel(fillType) return self.fillLevels[fillType] or 0 end
     function storage:setFillLevel(value, fillType) self.fillLevels[fillType] = value end
     function storage:getCapacity(fillType) return self.capacities[fillType] end
+    -- like the game's: 0 for a fill type the storage does not hold
+    function storage:getFreeCapacity(fillType)
+        if self.fillLevels[fillType] == nil then return 0 end
+        return math.max((self.capacities[fillType] or 0) - self.fillLevels[fillType], 0)
+    end
     return storage
 end
 
@@ -723,6 +738,10 @@ local function origin(id)
         id = NODES[id].parent
     end
     return x, y, z
+end
+function localToWorld(id, x, y, z)
+    local ox, oy, oz = origin(id)
+    return ox + x, oy + y, oz + z
 end
 function localToLocal(a, b, x, y, z)
     local ax, ay, az = origin(a)

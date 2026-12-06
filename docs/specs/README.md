@@ -23,6 +23,7 @@ struck through and stays (`~~**HUB-012**~~ Retired in 1.7.0.0, replaced by HUB-0
 | [spawn.md](spawn.md) | Spawn goods on the server: checks, pallets, liters taken, result messages, events | `SPAWN-` |
 | [spawndialog.md](spawndialog.md) | The Spawn goods window | `DLG-` |
 | [autospawn.md](autospawn.md) | Auto spawn: ticked hub products come out as full 5,000 L pallets | `AUTO-` |
+| [collect.md](collect.md) | Collect lost pallets: the control panel in the hall, which pallets, the result | `COLLECT-` |
 | [farm.md](farm.md) | Farm settings: auto-management, alerts, sync, savegame; personal settings; ModMux LIVE tab | `FARM-` |
 | [schedules.md](schedules.md) | Production schedules (months a line runs) and their window | `SCHED-` |
 | [options.md](options.md) | The capacity option per hub | `OPT-` |

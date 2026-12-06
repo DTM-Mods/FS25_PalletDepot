@@ -1,7 +1,7 @@
 """Test harness for the offline tests in tests/test_*.py.
 
 Game() is a fresh Lua 5.1 runtime (lupa) with the engine stand-ins of tests/env.lua, the English modDesc texts and
-the GUI files' element ids, and then the mod's 21 scripts loaded in modDesc order. Tests drive the real scripts
+the GUI files' element ids, and then the mod's 22 scripts loaded in modDesc order. Tests drive the real scripts
 through it and check the results; every check message starts with the requirement IDs it checks
 (docs/specs/*.md).
 """

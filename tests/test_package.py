@@ -8,7 +8,7 @@ SCRIPTS = ["PalletDepot", "PalletDepotLineNames", "PalletDepotOptionalProducts",
            "PalletDepotReport", "PalletDepotHideEmpty", "PalletDepotPriceTicker", "PalletDepotSchedules",
            "PalletDepotScheduleDialog", "PalletDepotAutoManager", "PalletDepotPallets", "PalletDepotStoring",
            "PalletDepotPalletMass", "PalletDepotStack", "PalletDepotGoodsLook", "PalletDepotSpawnSizes",
-           "PalletDepotOptions", "PalletDepotSpawn", "PalletDepotAutoSpawn", "PalletDepotSpawnDialog",
+           "PalletDepotOptions", "PalletDepotSpawn", "PalletDepotAutoSpawn", "PalletDepotCollect", "PalletDepotSpawnDialog",
            "PalletDepotOverview"]
 
 
@@ -26,19 +26,19 @@ def moddesc_basics():
 
 @test
 def scripts_listed_in_order():
-    eq(script_order(), ["scripts/%s.lua" % s for s in SCRIPTS], "PKG-002 the scripts and their order")
+    eq(script_order(), ["scripts/%s.lua" % s for s in SCRIPTS], "PKG-005 the scripts and their order")
     for rel in script_order():
-        check((ROOT / rel).is_file(), "PKG-002 %s exists" % rel)
+        check((ROOT / rel).is_file(), "PKG-005 %s exists" % rel)
     on_disk = sorted("scripts/" + p.name for p in (ROOT / "scripts").glob("*.lua"))
-    eq(on_disk, sorted(script_order()), "PKG-002 every Lua file in scripts/ is listed")
+    eq(on_disk, sorted(script_order()), "PKG-005 every Lua file in scripts/ is listed")
 
 
 @test
 def scripts_load_in_lua51():
     game = Game()
-    eq(game.run("return _VERSION"), "Lua 5.1", "PKG-003 the scripts run in Lua 5.1")
+    eq(game.run("return _VERSION"), "Lua 5.1", "PKG-006 the scripts run in Lua 5.1")
     for name in SCRIPTS:
-        check(game.run("return type(%s)" % name) == "table", "PKG-003 %s defines its global table" % name)
+        check(game.run("return type(%s)" % name) == "table", "PKG-006 %s defines its global table" % name)
 
 
 @test

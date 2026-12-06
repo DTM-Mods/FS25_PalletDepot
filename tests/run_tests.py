@@ -1,6 +1,6 @@
 """Runs every offline test of the mod; exit code 0 = all passed. No game needed (pip install lupa).
 
-1. tests/test_*.py: the spec tests. Each loads all 21 scripts in modDesc order into Lua 5.1 (lupa.lua51) on the
+1. tests/test_*.py: the spec tests. Each loads all 22 scripts in modDesc order into Lua 5.1 (lupa.lua51) on the
    engine stand-ins of tests/env.lua (tests/harness.py) and checks numbered requirements of docs/specs; the check
    messages name their IDs.
 2. tests/*_test.lua: Lua tests. Each test file gets a fresh Lua runtime: tests/stubs.lua, then the scripts in

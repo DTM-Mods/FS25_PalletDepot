@@ -168,6 +168,10 @@
         <sharedLight filename="$data/shared/assets/lights/lizard/buildings/industrialWallLight.xml" linkNode="wallLightRight" groupIndex="1"/>
     </lights>
 
+    <dynamicallyLoadedParts>
+        <dynamicallyLoadedPart filename="$data/placeables/rudolfHormann/controlPanel/controlPanel.i3d" position="13.9 0.05 6.4" rotation="0 180 0"/>
+    </dynamicallyLoadedParts>
+
     <hotspots>
         <hotspot type="PRODUCTION_POINT" linkNode="unloadTriggerMarker" teleportNode="unloadTriggerMarker"/>
     </hotspots>

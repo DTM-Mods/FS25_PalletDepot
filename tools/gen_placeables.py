@@ -216,6 +216,10 @@ def placeable(item, lines, mappings):
         <group weatherRequiredFlags="NIGHT"/>
 %(lights)s    </lights>
 
+    <dynamicallyLoadedParts>
+        <dynamicallyLoadedPart filename="%(panel)s" position="%(panelPos)s" rotation="0 %(panelRot)g 0"/>
+    </dynamicallyLoadedParts>
+
     <hotspots>
         <hotspot type="PRODUCTION_POINT" linkNode="unloadTriggerMarker" teleportNode="unloadTriggerMarker"/>
     </hotspots>
@@ -256,7 +260,8 @@ def placeable(item, lines, mappings):
                               for l in lines),
            spawnPlaces="".join('                <spawnPlace startNode="%s" endNode="%s"/>\n' % p for p in spawn_places()),
            station=SELLING_STATION, fillTypes=fill_types, triggers=triggers, mappings=i3d_mappings,
-           autodrive=autodrive(), doors=animated_doors())
+           autodrive=autodrive(), doors=animated_doors(), panel=L.CONTROL_PANEL,
+           panelPos=" ".join("%g" % v for v in L.CONTROL_PANEL_POS), panelRot=L.CONTROL_PANEL_ROT_Y)
 
 
 def main():

@@ -12,7 +12,7 @@
 
 [![Build](https://github.com/DTM-Mods/FS25_PalletDepot/actions/workflows/build.yml/badge.svg)](https://github.com/DTM-Mods/FS25_PalletDepot/actions/workflows/build.yml)
 ![Farming Simulator 25](https://img.shields.io/badge/Farming%20Simulator-25-2e7d32)
-![Version](https://img.shields.io/badge/version-1.6.1.2-1565c0)
+![Version](https://img.shields.io/badge/version-1.6.2.0-1565c0)
 ![Multiplayer](https://img.shields.io/badge/multiplayer-supported-2e7d32)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20DE-555)
 ![Upkeep](https://img.shields.io/badge/daily%20upkeep-none-555)
@@ -64,6 +64,7 @@ With everything loaded that is up to 201 products in Food & Drinks and 83 in Tex
 - **Depot pallets in three sizes**: **1,000 L / 2,500 L / 5,000 L**, all on a **1.20 × 0.80 m** base. Full heights are **0.364 / 0.804 / 1.464 m**, with **1 / 3 / 6 cargo layers**. Cargo uses the original product models and material maps from the game or installed mod, including open lettuce crates and carrot bags. Built-in collision follows the complete layers as the fill changes. All three sizes of lettuce and carrot bags were visually checked in GIANTS Editor; gameplay remains untested. Universal Autoload receives the depot footprint and current collision height directly, allowing three narrow sides across the Krone Profi Liner even if its cached measurement is wrong. Other productions keep their existing pallets.
 - **Spawn goods window** (no other mod needed): pick a product in stock, a 1,000 L, 2,500 L or 5,000 L depot pallet, full pallets only or a last part-filled one, the farm that gets it and how many pallets; they come out at the pickup lanes. It remembers your last choice per building and warns about the pallet limit and pallets still at the lanes.
 - **Auto spawn**: on the Logistics page, tick hub products with the mouse and switch **AUTO SPAWN** on. Full 5,000 L pallets come out at the pickup lanes in groups (up to 20 per round, as many as fit), the next group as soon as a truck has cleared the lanes. The ticked products are worked down the list, one after another, and each tick comes off when that product has less than a full pallet left. The product's output (Storing, Distributing, Selling) is not changed.
+- **Collect lost pallets**: a control panel inside each hub (front right corner). Walk up to it and press the key: every loose pallet of your farm, anywhere on the map, whose product that hub takes goes into its storage if there is room. Pallets strapped down or loaded by Universal Autoload stay where they are. Pallets the hub doesn't take or has no room for stay too, and the message says how many; bales and logs are not touched.
 - **Racks that fill up**: 84 pallet places that show the stock as it grows.
 - **Working roller doors** on three sides. Open and close them like a garage door; their state is saved.
 - **Daily report at 06:00**: what came in, went out, was delivered and was sold at each hub.

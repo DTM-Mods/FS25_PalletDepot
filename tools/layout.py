@@ -141,6 +141,12 @@ WORKBENCH_Z = (2.4, 4.0)                    # along the right wall inside
 CABINET_Z = (2.4, 3.4)                      # along the left wall inside
 PALLET_JACK_POS = (3.2, 2.8)                # inside next to the walkway
 EXTINGUISHER_XS = [-FRONT_OPEN_X, FRONT_OPEN_X]   # on the inner face of the front columns
+# Collect lost pallets: the game's Hörmann control panel (about 1.4 m wide), on the floor inside the front wall in
+# the right corner, between the front window and the corner column, facing into the hall (scripts/PalletDepotCollect.lua
+# PANEL must match the position)
+CONTROL_PANEL = "$data/placeables/rudolfHormann/controlPanel/controlPanel.i3d"
+CONTROL_PANEL_POS = (13.9, FLOOR_Y, HALL_Z - 0.1)
+CONTROL_PANEL_ROT_Y = 180.0
 
 
 def rack_slots():

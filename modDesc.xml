@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, Fennell, PropaineX</author>
-    <version>1.6.1.2</version>
+    <version>1.6.2.0</version>
 
     <title>
         <en>Logistics Hub</en>
@@ -41,6 +41,8 @@ A pallet hall that stores your products and sends them on: drop pallets on the u
 
 Auto spawn (Logistics page of the productions window): tick hub products with the mouse and switch AUTO SPAWN on. Full 5,000 L pallets come out at the pickup lanes in groups, the next group as soon as a truck has cleared the lanes; the ticked products are worked down the list and each tick comes off when that product is done.
 
+Collect lost pallets: walk up to the control panel inside the hall (front right corner) and press the key. Every loose pallet of your farm, anywhere on the map, whose product the hub takes goes into its storage if there is room; pallets still on a trailer stay where they are.
+
 Two buildings, each with its own storage of up to 1,000,000 L per product:
 - Logistics Hub: Food & Drinks (green sign)
 - Logistics Hub: Textiles & Goods (blue sign)
@@ -51,6 +53,7 @@ Pallets only: bulk goods, field crops and bales are not accepted.
 Sign lettering set in Inter (SIL Open Font License).
 
 Changelog:
+1.6.2.0 - New: a control panel inside each Logistics Hub (front right corner) collects your farm's lost pallets from anywhere on the map into that hub's storage: pallets that fell off a truck or were left somewhere. Pallets still on a trailer stay where they are.
 1.6.1.2 - Fix: the Finances page counted each line's running costs once per day of the month, so at 3 days per month they showed three times what the game charges. A month's running costs now match the game at every month length. Fix: one pallet reads "1 pallet" in the spawn messages and warnings. The pallet setting's description now lists the 2,500 L pallets too.
 1.6.1.1 - Fix: the Logistics page's Supply column was too short by the days per month (at 3 days per month a third of the real time). Fix: selecting a hub again after another building in the productions menu shows its up-to-date lists. Fix: a hub recognized only by its file path now gets its product line names and loads without products of packs that aren't there.
 1.6.1.0 - Fix: barrels, buckets, butter, canola oil, cement bags, cheese, chocolate, eggs, lettuce, potato chips, prefab walls, silage additive, soup cans, strawberries, tomatoes and wool no longer come out skewed on depot pallets. They now sit square and fill the pallet at every size and fill level.
@@ -148,6 +151,8 @@ Eine Palettenhalle, die deine Produkte lagert und weitergibt: Paletten auf der A
 
 Auto-Spawn (Logistik-Seite des Produktionsfensters): Hub-Produkte mit der Maus ankreuzen und AUTO-SPAWN einschalten. Volle 5.000-L-Paletten kommen in Gruppen an den Abholspuren heraus, die nächste Gruppe, sobald ein LKW die Spuren geräumt hat; die angekreuzten Produkte werden der Reihe nach abgearbeitet, das Häkchen verschwindet, sobald ein Produkt fertig ist.
 
+Verlorene Paletten einsammeln: Zum Schaltschrank in der Halle gehen (vorne rechts in der Ecke) und die Taste drücken. Jede lose Palette deines Hofs, egal wo auf der Karte, deren Produkt die Halle annimmt, kommt in ihr Lager, sofern Platz ist; Paletten, die noch auf einem Anhänger sind, bleiben, wo sie sind.
+
 Zwei Hallen mit eigenem Lager von bis zu 1.000.000 L pro Produkt:
 - Logistikzentrum: Lebensmittel und Getränke (grünes Schild)
 - Logistikzentrum: Textilien und Waren (blaues Schild)
@@ -158,6 +163,7 @@ Nur Paletten: Schüttgut, Feldfrüchte und Ballen werden nicht angenommen.
 Schild-Schrift: Inter (SIL Open Font License).
 
 Changelog:
+1.6.2.0 - Neu: Ein Schaltschrank in jedem Logistikzentrum (vorne rechts) sammelt die verlorenen Paletten deines Hofs von der ganzen Karte in das Lager dieser Halle ein: Paletten, die vom LKW gefallen sind oder irgendwo stehen gelassen wurden. Paletten, die noch auf einem Anhänger sind, bleiben, wo sie sind.
 1.6.1.2 - Behoben: Die Finanzseite zählte die Betriebskosten jeder Linie einmal pro Tag des Monats, bei 3 Tagen pro Monat also das Dreifache dessen, was das Spiel berechnet. Die Betriebskosten eines Monats stimmen jetzt bei jeder Monatslänge mit dem Spiel überein. Behoben: Eine einzelne Palette heißt in den Meldungen und Warnungen beim Auslagern "1 Palette". Die Beschreibung der Paletten-Einstellung nennt jetzt auch die 2.500-L-Paletten.
 1.6.1.1 - Behoben: Die Spalte Vorrat auf der Logistikseite war um die Tage pro Monat zu kurz (bei 3 Tagen pro Monat ein Drittel der echten Zeit). Behoben: Ein Logistikzentrum, das nach einem anderen Gebäude im Produktionsmenü wieder gewählt wird, zeigt aktuelle Listen. Behoben: Ein Logistikzentrum, das nur an seinem Dateipfad erkannt wird, bekommt jetzt die Namen seiner Produktlinien und lädt ohne Produkte fehlender Pakete.
 1.6.1.0 - Behoben: Fässer, Eimer, Butter, Rapsöl, Zementsäcke, Käse, Schokolade, Eier, Salat, Kartoffelchips, Fertigwände, Siliermittel, Suppendosen, Erdbeeren, Tomaten und Wolle sind auf Depot-Paletten nicht mehr verzerrt. Sie stehen gerade und füllen die Palette bei jeder Größe und jedem Füllstand.
@@ -247,6 +253,7 @@ Changelog:
         <sourceFile filename="scripts/PalletDepotOptions.lua"/>
         <sourceFile filename="scripts/PalletDepotSpawn.lua"/>
         <sourceFile filename="scripts/PalletDepotAutoSpawn.lua"/>
+        <sourceFile filename="scripts/PalletDepotCollect.lua"/>
         <sourceFile filename="scripts/PalletDepotSpawnDialog.lua"/>
         <sourceFile filename="scripts/PalletDepotOverview.lua"/>
     </extraSourceFiles>
@@ -380,6 +387,12 @@ Changelog:
         <text name="pdo_spawnDoneOne"><en>1 pallet of %s (%s L) spawned at %s</en><de>1 Palette mit %s (%s L) bei %s ausgelagert</de></text>
         <text name="pdo_spawnNoSpace"><en>%s: no free space at the pickup lanes for %s</en><de>%s: kein freier Platz an den Abholspuren für %s</de></text>
         <text name="pdo_spawnLimit"><en>Pallet limit reached: no more pallets can be spawned</en><de>Palettenlimit erreicht: es können keine Paletten mehr ausgelagert werden</de></text>
+        <text name="pdo_collectAction"><en>Collect lost pallets</en><de>Verlorene Paletten einsammeln</de></text>
+        <text name="pdo_collectDone"><en>%d pallets (%s L) collected into %s</en><de>%d Paletten (%s L) in %s eingelagert</de></text>
+        <text name="pdo_collectDoneOne"><en>1 pallet (%s L) collected into %s</en><de>1 Palette (%s L) in %s eingelagert</de></text>
+        <text name="pdo_collectLeft"><en>%d pallets left where they are: %s does not take them or has no room</en><de>%d Paletten bleiben, wo sie sind: %s nimmt sie nicht an oder hat keinen Platz</de></text>
+        <text name="pdo_collectLeftOne"><en>1 pallet left where it is: %s does not take it or has no room</en><de>1 Palette bleibt, wo sie ist: %s nimmt sie nicht an oder hat keinen Platz</de></text>
+        <text name="pdo_collectNone"><en>No lost pallets found</en><de>Keine verlorenen Paletten gefunden</de></text>
         <text name="pdo_spawnFailed"><en>%s: the pallet could not be loaded</en><de>%s: die Palette konnte nicht geladen werden</de></text>
         <text name="pdo_spawnWarnLimit"><en>Pallet limit: only %d more pallets can be spawned</en><de>Palettenlimit: nur noch %d Paletten können ausgelagert werden</de></text>
         <text name="pdo_spawnWarnLimitOne"><en>Pallet limit: only 1 more pallet can be spawned</en><de>Palettenlimit: nur noch 1 Palette kann ausgelagert werden</de></text>

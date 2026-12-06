@@ -6,13 +6,15 @@ two zips it is released as. Everything here can be read from the files in the re
 - **PKG-001** modDesc.xml (descVersion 116) names the mod "Logistics Hub" in English and "Logistikzentrum" in
   German, by "DTM Mods, Fennell, PropaineX", with the icon `icon_palletDepot.dds`, and declares multiplayer
   support.
-- **PKG-002** The mod loads 21 scripts, in this order: PalletDepot, PalletDepotLineNames,
+- ~~**PKG-002**~~ Retired in 1.6.2.0, replaced by PKG-005 (PalletDepotCollect added, 22 scripts).
+- ~~**PKG-003**~~ Retired in 1.6.2.0, replaced by PKG-006 (22 scripts).
+- **PKG-005** The mod loads 22 scripts, in this order: PalletDepot, PalletDepotLineNames,
   PalletDepotOptionalProducts, PalletDepotStock, PalletDepotReport, PalletDepotHideEmpty, PalletDepotPriceTicker,
   PalletDepotSchedules, PalletDepotScheduleDialog, PalletDepotAutoManager, PalletDepotPallets, PalletDepotStoring,
   PalletDepotPalletMass, PalletDepotStack, PalletDepotGoodsLook, PalletDepotSpawnSizes, PalletDepotOptions,
-  PalletDepotSpawn, PalletDepotAutoSpawn, PalletDepotSpawnDialog, PalletDepotOverview (each `scripts/<name>.lua`).
-  Every listed file exists and every Lua file in `scripts/` is listed.
-- **PKG-003** All 21 scripts load in that order in Lua 5.1 with only the game's globals present, and each defines
+  PalletDepotSpawn, PalletDepotAutoSpawn, PalletDepotCollect, PalletDepotSpawnDialog, PalletDepotOverview (each
+  `scripts/<name>.lua`). Every listed file exists and every Lua file in `scripts/` is listed.
+- **PKG-006** All 22 scripts load in that order in Lua 5.1 with only the game's globals present, and each defines
   its global table of the same name.
 - **PKG-004** The shop lists five items: `placeables/depot_food.xml`, `placeables/depot_goods.xml`,
   `vehicles/depotPallet1000.xml`, `vehicles/depotPallet2500.xml` and `vehicles/depotPallet5000.xml`.

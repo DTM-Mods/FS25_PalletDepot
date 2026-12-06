@@ -1,3 +1,10 @@
+# 1.6.2.0 - 2026-12-06 - Collect lost pallets
+
+- New: a control panel inside each Logistics Hub (the game's Hörmann panel, front right corner of the hall). Walk up to it and press the key to collect your farm's lost pallets from anywhere on the map: pallets that fell off a truck, were left in a field or parked somewhere. Each pallet goes whole into that hub's storage and disappears, like dropping it on the unload pad.
+- Pallets still on a vehicle stay where they are: strapped down, on a fork or loaded by Universal Autoload. Pallets of products the hub doesn't take, or that no longer fit in its storage, stay too, and the message says how many. Other farms' pallets, empty pallets, bales and logs are never touched.
+- Works in multiplayer: the server collects, and only players allowed to manage the farm's productions can use the panel.
+- Offline tests for the new panel (12 requirements, COLLECT-001 to COLLECT-031). Untested in game.
+
 # 1.6.1.2 - 2026-12-04 - Running costs per month, "1 pallet"
 
 - Fixed: the Finances page (and the CSV export) multiplied each line's running costs by the days per month. Like the cycles per hour (1.6.1.1), the game's running costs per hour are for one day per month and are charged slower with more days, so a month always costs 24 times the hourly rate. At 3 days per month the page showed three times the real costs. Daily upkeep is still counted per day.
