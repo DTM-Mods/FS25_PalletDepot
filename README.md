@@ -12,7 +12,7 @@
 
 [![Build](https://github.com/DTM-Mods/FS25_PalletDepot/actions/workflows/build.yml/badge.svg)](https://github.com/DTM-Mods/FS25_PalletDepot/actions/workflows/build.yml)
 ![Farming Simulator 25](https://img.shields.io/badge/Farming%20Simulator-25-2e7d32)
-![Version](https://img.shields.io/badge/version-1.6.2.0-1565c0)
+![Version](https://img.shields.io/badge/version-1.7.0.0-1565c0)
 ![Multiplayer](https://img.shields.io/badge/multiplayer-supported-2e7d32)
 ![Languages](https://img.shields.io/badge/languages-EN%20%7C%20DE-555)
 ![Upkeep](https://img.shields.io/badge/daily%20upkeep-none-555)
@@ -143,13 +143,12 @@ Multiplayer works; the server and every player need the same zip.
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/installation.jpg" alt="Installation" width="100%">
 </p>
 
-1. Download a zip from [Releases](https://github.com/DTM-Mods/FS25_PalletDepot/releases). Both zips are the same build:
-   - `FS25_PalletDepot.zip`: for savegames that already have the mod. It was called Pallet Depot until 1.1.0.1, and only the old file name keeps the buildings you already own.
-   - `FS25_LogisticsHub.zip`: the new name, for a new map or savegame.
-
-   Use only **one** of them, never both.
+1. Download `FS25_LogisticsHub.zip` from [Releases](https://github.com/DTM-Mods/FS25_PalletDepot/releases).
 2. Put it into your mods folder, e.g. `Documents\My Games\FarmingSimulator2025\mods\`.
-3. Don't rename the zip: savegames would treat it as a different mod.
+3. Coming from `FS25_PalletDepot.zip` (the zip's name until 1.7.0.0)? Delete the old zip. The hubs, their stock and
+   the pallets you already own carry over to the new zip; the next save stores them under the new name. Never load
+   both zips at once.
+4. Don't rename the zip yourself: savegames would treat it as a different mod.
 
 The full changelog is at the end of the description in [`modDesc.xml`](modDesc.xml).
 
@@ -174,12 +173,12 @@ python tools/finish_i3d.py                                               # check
 blender --background --factory-startup --python tools/build_pallets.py   # pallets -> vehicles/*.i3d
 python tools/gen_pallets.py                                              # vehicles/depotPallet*.xml
 blender --background build/depot.blend --python tools/render_store.py    # shop images and mod icon -> store/
-python tools/build_mod.py                                                # validate and zip -> build/FS25_PalletDepot.zip + FS25_LogisticsHub.zip
+python tools/build_mod.py                                                # validate and zip -> build/FS25_LogisticsHub.zip
 ```
 
 `build_mod.py` regenerates the product lists (`products.py`, from the game data, [`tools/product_map.csv`](tools/product_map.csv) and the FedMods packs in your mods folder) and the placeable XMLs (`gen_placeables.py`) before it validates and zips the mod. `--bump` raises the version in `modDesc.xml` first. It checks XML, i3d mappings, file references, translations, Lua syntax and the GIANTS limits (at most 128 files, Lua files at most 0.5 MB).
 
-GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) runs `build_mod.py --ci` on every push: it skips `products.py` (which needs the game and the FedMods zips) and uses the committed `build/products.json`. A tag `vX.Y.Z.W` matching the version in `modDesc.xml` publishes a release with both zips.
+GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) runs `build_mod.py --ci` on every push: it skips `products.py` (which needs the game and the FedMods zips) and uses the committed `build/products.json`. A tag `vX.Y.Z.W` matching the version in `modDesc.xml` publishes a release with `FS25_LogisticsHub.zip`.
 
 For script or XML changes only, `build_mod.py` alone is enough; rerun the earlier steps only when the model, textures or layout change. The README images come from `blender --background build/depot.blend --python tools/render_readme.py`.
 

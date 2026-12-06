@@ -4,6 +4,34 @@ PalletDepot = {}
 PalletDepot.modName = g_currentModName
 PalletDepot.modDirectory = g_currentModDirectory
 
+-- Earlier zip names of this mod. A savegame stores every hub and own pallet as "$moddir$<zip name>/...", so after a
+-- rename the game would no longer find them. While the old mod is not loaded itself, such a path is read as this
+-- mod's path: the hubs (with their stock) and pallets load as before, and the next save writes the new name.
+PalletDepot.OLD_MOD_NAMES = {"FS25_PalletDepot"}
+
+function PalletDepot.convertOldModFilename(filename)
+    if type(filename) ~= "string" or PalletDepot.modName == nil then
+        return filename
+    end
+    for _, oldName in ipairs(PalletDepot.OLD_MOD_NAMES) do
+        local prefix = "$moddir$" .. oldName
+        local separator = string.sub(filename, #prefix + 1, #prefix + 1)
+        if oldName ~= PalletDepot.modName and (separator == "/" or separator == "\\")
+            and string.lower(string.sub(filename, 1, #prefix)) == string.lower(prefix)
+            and not (g_modIsLoaded ~= nil and g_modIsLoaded[oldName]) then
+            return "$moddir$" .. PalletDepot.modName .. "/" .. string.sub(filename, #prefix + 2)
+        end
+    end
+    return filename
+end
+
+if NetworkUtil ~= nil and NetworkUtil.convertFromNetworkFilename ~= nil then
+    local convertFromNetworkFilename = NetworkUtil.convertFromNetworkFilename
+    NetworkUtil.convertFromNetworkFilename = function(filename, ...)
+        return convertFromNetworkFilename(PalletDepot.convertOldModFilename(filename), ...)
+    end
+end
+
 function PalletDepot.isDepotPlaceable(placeable)
     if placeable == nil then
         return false

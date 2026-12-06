@@ -1,3 +1,9 @@
+# 1.7.0.0 - 2026-12-06 - New zip name FS25_LogisticsHub
+
+- The mod now ships as one zip, `FS25_LogisticsHub.zip` (the build and CI no longer make `FS25_PalletDepot.zip`).
+- Savegames made with the old `FS25_PalletDepot.zip` carry over: `scripts/PalletDepot.lua` wraps the game's `NetworkUtil.convertFromNetworkFilename` and reads a saved `$moddir$FS25_PalletDepot/...` (hubs in placeables.xml, own pallets in vehicles.xml) as this mod's path, so the store item is found and the hub loads with its saved stock and lines. The next save writes the new name. The mod's own savegame files (options, schedules, auto spawn, pallets) have fixed names and need nothing.
+- Only while a mod called `FS25_PalletDepot` is not loaded itself (`g_modIsLoaded`); the old-name build changes nothing. Never load both zips.
+- Spec PKG-030 changed (one zip), PKG-032/033 new; offline tests for each. Untested in game.
 # 1.6.2.0 - 2026-12-06 - Collect lost pallets
 
 - New: a control panel inside each Logistics Hub (the game's Hörmann panel, front right corner of the hall). Walk up to it and press the key to collect your farm's lost pallets from anywhere on the map: pallets that fell off a truck, were left in a field or parked somewhere. Each pallet goes whole into that hub's storage and disappears, like dropping it on the unload pad.

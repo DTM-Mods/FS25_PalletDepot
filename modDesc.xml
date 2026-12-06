@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, Fennell, PropaineX</author>
-    <version>1.6.2.0</version>
+    <version>1.7.0.0</version>
 
     <title>
         <en>Logistics Hub</en>
@@ -53,6 +53,7 @@ Pallets only: bulk goods, field crops and bales are not accepted.
 Sign lettering set in Inter (SIL Open Font License).
 
 Changelog:
+1.7.0.0 - New zip name FS25_LogisticsHub.zip. Savegames made with the old FS25_PalletDepot.zip keep their hubs, their stock and the own pallets: delete the old zip, put in the new one, and the next save stores everything under the new name. Never load both zips at once.
 1.6.2.0 - New: a control panel inside each Logistics Hub (front right corner) collects your farm's lost pallets from anywhere on the map into that hub's storage: pallets that fell off a truck or were left somewhere. Pallets still on a trailer stay where they are.
 1.6.1.2 - Fix: the Finances page counted each line's running costs once per day of the month, so at 3 days per month they showed three times what the game charges. A month's running costs now match the game at every month length. Fix: one pallet reads "1 pallet" in the spawn messages and warnings. The pallet setting's description now lists the 2,500 L pallets too.
 1.6.1.1 - Fix: the Logistics page's Supply column was too short by the days per month (at 3 days per month a third of the real time). Fix: selecting a hub again after another building in the productions menu shows its up-to-date lists. Fix: a hub recognized only by its file path now gets its product line names and loads without products of packs that aren't there.
@@ -163,6 +164,7 @@ Nur Paletten: Schüttgut, Feldfrüchte und Ballen werden nicht angenommen.
 Schild-Schrift: Inter (SIL Open Font License).
 
 Changelog:
+1.7.0.0 - Neuer Zip-Name FS25_LogisticsHub.zip. Spielstände mit dem alten FS25_PalletDepot.zip behalten ihre Zentren, deren Lagerbestand und die eigenen Paletten: alte Zip löschen, neue hineinlegen, beim nächsten Speichern wird alles unter dem neuen Namen gespeichert. Nie beide Zips gleichzeitig laden.
 1.6.2.0 - Neu: Ein Schaltschrank in jedem Logistikzentrum (vorne rechts) sammelt die verlorenen Paletten deines Hofs von der ganzen Karte in das Lager dieser Halle ein: Paletten, die vom LKW gefallen sind oder irgendwo stehen gelassen wurden. Paletten, die noch auf einem Anhänger sind, bleiben, wo sie sind.
 1.6.1.2 - Behoben: Die Finanzseite zählte die Betriebskosten jeder Linie einmal pro Tag des Monats, bei 3 Tagen pro Monat also das Dreifache dessen, was das Spiel berechnet. Die Betriebskosten eines Monats stimmen jetzt bei jeder Monatslänge mit dem Spiel überein. Behoben: Eine einzelne Palette heißt in den Meldungen und Warnungen beim Auslagern "1 Palette". Die Beschreibung der Paletten-Einstellung nennt jetzt auch die 2.500-L-Paletten.
 1.6.1.1 - Behoben: Die Spalte Vorrat auf der Logistikseite war um die Tage pro Monat zu kurz (bei 3 Tagen pro Monat ein Drittel der echten Zeit). Behoben: Ein Logistikzentrum, das nach einem anderen Gebäude im Produktionsmenü wieder gewählt wird, zeigt aktuelle Listen. Behoben: Ein Logistikzentrum, das nur an seinem Dateipfad erkannt wird, bekommt jetzt die Namen seiner Produktlinien und lädt ohne Produkte fehlender Pakete.

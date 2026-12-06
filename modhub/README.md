@@ -162,5 +162,5 @@ Lettrage des panneaux en Inter (SIL Open Font License).
 
 - Screenshots for the upload: [`modhub/screenshots/`](screenshots) (1600x900, unedited in-game shots, `1.jpg` first).
 - The icon was upscaled from 256 px; a sharper 512 px icon would look better on ModHub.
-- The same build ships under two zip names (`FS25_LogisticsHub.zip` and `FS25_PalletDepot.zip`, the old name kept so existing savegames keep their hubs). ModHub takes one file; decide which name to upload.
+- Upload `FS25_LogisticsHub.zip`. Savegames from the old zip name `FS25_PalletDepot.zip` carry over to it (hubs, stock and pallets).
 - Translations in the mod itself: English and German only, no French (title, description, shop and menu texts).

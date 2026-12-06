@@ -9,7 +9,7 @@ struck through and stays (`~~**HUB-012**~~ Retired in 1.7.0.0, replaced by HUB-0
 
 | File | Area | IDs |
 |------|------|-----|
-| [package.md](package.md) | modDesc, the scripts and their load order, key binding, texts, the two zips, the windows' styles and the files the models and scripts name | `PKG-` |
+| [package.md](package.md) | modDesc, the scripts and their load order, key binding, texts, the zip and the old zip name, the windows' styles and the files the models and scripts name | `PKG-` |
 | [hubs.md](hubs.md) | The two Logistics Hub buildings: shop data, product lines, storage, triggers, pickup lanes, doors, AutoDrive route | `HUB-` |
 | [products.md](products.md) | Which buildings count as hubs, line names, products of mods that are not loaded | `PROD-` |
 | [racks.md](racks.md) | The rack pallets inside the hall that grow with the stock | `RACK-` |

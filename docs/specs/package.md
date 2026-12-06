@@ -1,6 +1,6 @@
 # Package (PKG)
 What the mod is made of: its modDesc, the scripts and the order they load in, the key binding, the texts and the
-two zips it is released as. Everything here can be read from the files in the repository.
+the zip it is released as. Everything here can be read from the files in the repository.
 
 ## modDesc
 - **PKG-001** modDesc.xml (descVersion 116) names the mod "Logistics Hub" in English and "Logistikzentrum" in
@@ -35,9 +35,15 @@ two zips it is released as. Everything here can be read from the files in the re
   1,000,000 L per product, and Right Shift + P opens the productions window.
 
 ## Release
-- **PKG-030** CI builds and releases the same mod under two zip names: `FS25_LogisticsHub` (the new name) and
-  `FS25_PalletDepot` (the old name, which savegames that already have the mod need).
+- **PKG-030** CI builds and releases the mod as one zip, `FS25_LogisticsHub` (until 1.7.0.0 also as
+  `FS25_PalletDepot`, the old name).
 - **PKG-031** The mod stays within GIANTS' ModHub limits: every script is at most 0.5 MB.
+- **PKG-032** A savegame made with the old zip name keeps its hubs and own pallets: a saved file
+  `$moddir$FS25_PalletDepot/<path>` (either case, `/` or `\` after the name) is read as
+  `$moddir$<this mod's name>/<path>`, so the game finds the store item and loads it with its saved data, and the next
+  save writes the new name. Other paths, and names that only start with the old name, are passed on unchanged.
+- **PKG-033** Nothing is changed while the mod itself carries the old name, or while a mod of the old name is loaded
+  next to it.
 
 ## Windows and files
 - **PKG-040** The three windows' GUI files (`gui/PalletDepotOverview.xml`, `gui/PalletDepotSpawn.xml`,

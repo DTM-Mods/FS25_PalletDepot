@@ -1,8 +1,8 @@
-"""Validates the mod and zips it to build/FS25_PalletDepot.zip and build/FS25_LogisticsHub.zip (same content).
+"""Validates the mod and zips it to build/FS25_LogisticsHub.zip.
 
-The mod is shown as "Logistics Hub" but keeps the zip name FS25_PalletDepot.zip: a new zip name would remove every
-building already placed on the current map. FS25_LogisticsHub.zip is the same build under the new name, for the next
-map. Never load both at once (same scripts, store items and key binding).
+The zip was called FS25_PalletDepot.zip until 1.7.0.0. Savegames that still name the old zip keep their hubs and
+pallets: scripts/PalletDepot.lua reads "$moddir$FS25_PalletDepot/..." as this mod's path. Never load the old zip
+next to the new one (same scripts, store items and key binding).
 
 Runs tools/products.py, tools/gen_placeables.py and tools/gen_pallets.py first, then checks: every XML parses; every i3dMapping
 resolves to a node of that name; no duplicate nodeIds; every referenced file exists; every $l10n_ key exists
@@ -30,7 +30,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 ROOT = os.path.dirname(HERE)
-ZIP_NAMES = ["FS25_PalletDepot", "FS25_LogisticsHub"]     # current map's name first; see the docstring
+ZIP_NAMES = ["FS25_LogisticsHub"]     # one zip; the old name FS25_PalletDepot is carried over in the scripts
 ZIP = os.path.join(ROOT, "build", ZIP_NAMES[0] + ".zip")
 SHIP = ["modDesc.xml", "icon_palletDepot.dds", "icon_palletDepot_clear.dds", "i3d/depot_food.i3d", "i3d/depot_goods.i3d", "i3d/depot.i3d.shapes"]
 SHIP_DIRS = {"gui": (".xml",), "placeables": (".xml",), "scripts": (".lua",), "shaders": (".xml",), "store": (".dds",), "textures": (".dds",),

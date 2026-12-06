@@ -129,13 +129,66 @@ def description_numbers_match_the_xml():
 
 
 @test
-def two_zip_names():
+def one_zip_name():
     build = read(".github/workflows/build.yml")
-    eq(re.search(r"^\s*zip-name:\s*(\S+)", build, re.M).group(1), "FS25_LogisticsHub", "PKG-030 the new zip name")
-    eq(re.search(r"^\s*zips:\s*(.+)$", build, re.M).group(1).split(), ["FS25_LogisticsHub", "FS25_PalletDepot"],
-       "PKG-030 both zips are released")
-    check("cp build/FS25_LogisticsHub.zip build/FS25_PalletDepot.zip dist/" in build,
-          "PKG-030 the same build is copied under both names")
+    eq(re.search(r"^\s*zip-name:\s*(\S+)", build, re.M).group(1), "FS25_LogisticsHub", "PKG-030 the zip name")
+    eq(re.search(r"^\s*zips:\s*(.+)$", build, re.M).group(1).split(), ["FS25_LogisticsHub"],
+       "PKG-030 only the one zip is released")
+    check("cp build/FS25_LogisticsHub.zip dist/" in build, "PKG-030 the build is copied under the new name")
+    check(re.search(r'^ZIP_NAMES = \["FS25_LogisticsHub"\]', read("tools/build_mod.py"), re.M) is not None,
+          "PKG-030 tools/build_mod.py builds only FS25_LogisticsHub.zip")
+
+
+# the game's own conversion, as far as these tests need it: a loaded mod's "$moddir$<name>/" becomes its folder
+RENAMED = r"""
+    g_currentModName = "FS25_LogisticsHub"
+    g_currentModDirectory = "/mods/FS25_LogisticsHub/"
+    g_modIsLoaded = {FS25_LogisticsHub = true}
+    NetworkUtil.convertFromNetworkFilename = function(filename)
+        local name, rest = string.match(filename, "^%$moddir%$([^/\\]+)[/\\](.*)$")
+        if name ~= nil and g_modIsLoaded[name] then
+            return "/mods/" .. name .. "/" .. rest
+        end
+        return filename
+    end
+"""
+
+
+@test
+def old_zip_name_carried_over():
+    g = Game(RENAMED)
+    r = g.run(r"""
+        local c = NetworkUtil.convertFromNetworkFilename
+        return c("$moddir$FS25_PalletDepot/placeables/depot_food.xml"),
+            c("$moddir$FS25_PalletDepot/vehicles/depotPallet5000.xml"),
+            c("$moddir$fs25_palletdepot/placeables/depot_goods.xml"),
+            c("$moddir$FS25_PalletDepot\\vehicles\\depotPallet1000.xml"),
+            c("$moddir$FS25_LogisticsHub/placeables/depot_food.xml"),
+            c("$moddir$FS25_PalletDepotExtra/placeables/x.xml"),
+            c("$moddir$FS25_SomeFactory/factory.xml"),
+            c("$data/placeables/shed.xml")
+    """)
+    eq(r[:2], ("/mods/FS25_LogisticsHub/placeables/depot_food.xml", "/mods/FS25_LogisticsHub/vehicles/depotPallet5000.xml"),
+       "PKG-032 a saved hub and pallet of the old zip name load from the new mod")
+    eq(r[2], "/mods/FS25_LogisticsHub/placeables/depot_goods.xml", "PKG-032 the old name in either case")
+    eq(r[3], "/mods/FS25_LogisticsHub/vehicles\\depotPallet1000.xml", "PKG-032 a backslash after the old name")
+    eq(r[4], "/mods/FS25_LogisticsHub/placeables/depot_food.xml", "PKG-032 the new name is passed on unchanged")
+    eq(r[5:], ("$moddir$FS25_PalletDepotExtra/placeables/x.xml", "$moddir$FS25_SomeFactory/factory.xml",
+               "$data/placeables/shed.xml"), "PKG-032 other paths, and names that only start with the old name, unchanged")
+    check(g.run("""return PalletDepot.isDepotPlaceable({configFileName =
+                   NetworkUtil.convertFromNetworkFilename("$moddir$FS25_PalletDepot/placeables/depot_food.xml")})"""),
+          "PKG-032 a carried-over hub counts as one of the mod's hubs")
+
+
+@test
+def old_zip_name_left_alone():
+    old = "$moddir$FS25_PalletDepot/placeables/depot_food.xml"
+    g = Game(RENAMED + "g_modIsLoaded.FS25_PalletDepot = true")
+    eq(g.run("return NetworkUtil.convertFromNetworkFilename('%s')" % old), "/mods/FS25_PalletDepot/placeables/depot_food.xml",
+       "PKG-033 a loaded mod of the old name keeps its own files")
+    g = Game()
+    eq(g.run("return PalletDepot.convertOldModFilename('%s')" % old), old,
+       "PKG-033 nothing changes while the mod carries the old name")
 
 
 @test
