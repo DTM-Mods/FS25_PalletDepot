@@ -179,5 +179,6 @@
  "lod0": "0>15|0",
  "lod1": "0>15|1",
  "lod2": "0>15|2",
- "warningStripes": "0>16"
+ "warningStripes": "0>16",
+ "collectMarker": "0>17"
 }

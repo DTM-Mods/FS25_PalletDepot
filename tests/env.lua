@@ -600,6 +600,16 @@ function g_inputBinding:registerActionEvent(action, target, callback, triggerUp,
 end
 function g_inputBinding:setActionEventTextPriority(id, priority) ACTION_EVENTS[#ACTION_EVENTS].priority = priority end
 function g_inputBinding:setActionEventTextVisibility(id, visible) ACTION_EVENTS[#ACTION_EVENTS].visible = visible end
+GS_PRIO_VERY_HIGH = "VERY_HIGH"
+local function actionEvent(id)
+    for _, e in ipairs(ACTION_EVENTS) do if e.id == id then return e end end
+end
+function g_inputBinding:setActionEventText(id, text) actionEvent(id).text = text end
+function g_inputBinding:removeActionEventsByTarget(target)
+    for i = #ACTION_EVENTS, 1, -1 do
+        if ACTION_EVENTS[i].target == target then table.remove(ACTION_EVENTS, i) end
+    end
+end
 PlayerInputComponent = {registerGlobalPlayerActionEvents = noop}
 
 INFO_DIALOGS = {}

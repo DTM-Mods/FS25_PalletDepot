@@ -1,3 +1,10 @@
+# 1.7.1.0 - 2026-12-08 - Collect lost pallets: floating "!" marker
+
+- The Collect lost pallets prompt never showed in game (seen on the server with converted hubs). It was added to the game's activatable system for good when the hub loaded and only hid itself beyond 2 m; every prompt of the game itself is added when the player arrives and taken out when they leave.
+- New: a floating "!" marker (the game's `markerIconExclamationMark.i3d`, like the hub's wrench, load and unload markers) over the four-pallet stack by the workbench, against the right wall inside the hall. It shows only to the owning farm and while trigger markers are switched on, like the others. New node `collectMarker` in `i3d/depot.i3d` (and both hub i3ds), `<triggerMarker>` and mapping in both placeable XMLs; also in `tools/layout.py` (`COLLECT_MARKER_POS`), `tools/build_warehouse.py` and `tools/gen_placeables.py` so a rebuild keeps it.
+- `scripts/PalletDepotCollect.lua`: a range check every 250 ms adds the prompt when the player is on foot within 1.5 m of the marker (flat), in the hub's farm and allowed to manage its productions, and takes it out when not. The key is registered like the game's barn doors (`registerCustomInput` on ACTIVATE_OBJECT, text priority very high), with a 600 ms guard so one press runs one collection. The Hörmann control panel stays as decoration.
+- Spec COLLECT-003/004 changed, COLLECT-005/006 new, HUB-021 counts 73 mappings; offline tests for each. Untested in game.
+
 # 1.7.0.0 - 2026-12-06 - New zip name FS25_LogisticsHub
 
 - The mod now ships as one zip, `FS25_LogisticsHub.zip` (the build and CI no longer make `FS25_PalletDepot.zip`).

@@ -147,6 +147,10 @@ EXTINGUISHER_XS = [-FRONT_OPEN_X, FRONT_OPEN_X]   # on the inner face of the fro
 CONTROL_PANEL = "$data/placeables/rudolfHormann/controlPanel/controlPanel.i3d"
 CONTROL_PANEL_POS = (13.9, FLOOR_Y, HALL_Z - 0.1)
 CONTROL_PANEL_ROT_Y = 180.0
+# the floating "!" marker for Collect lost pallets: over the four-pallet stack by the workbench (DECOR_STACKS
+# (14.25, 4.7)); the game's marker icon floats 1 m above its node (scripts/PalletDepotCollect.lua MARKER must match)
+COLLECT_MARKER_ICON = "$data/shared/assets/marker/markerIconExclamationMark.i3d"
+COLLECT_MARKER_POS = (14.25, FLOOR_Y + 0.2, 4.7)
 
 
 def rack_slots():

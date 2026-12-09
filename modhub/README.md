@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Logistics Hub |
 | Title German | Logistikzentrum |
 | Title French | Logistics Hub |
-| Version | `1` `6` `2` `0` |
+| Version | `1` `7` `1` `0` |
 | Author | DTM Mods, Fennell, PropaineX |
 | Manufacturer | Lizard |
 | Category 1 | Placeable > Production Sites |

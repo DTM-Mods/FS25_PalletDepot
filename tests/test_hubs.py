@@ -163,7 +163,7 @@ def doors():
 def mappings_resolve():
     for rel, i3d in HUBS.values():
         mappings = check_mappings(rel, i3d, "HUB-021")
-        eq(len(mappings), 72, "HUB-021 every mapping of %s checked" % rel)
+        eq(len(mappings), 73, "HUB-021 every mapping of %s checked" % rel)
 
 
 @test

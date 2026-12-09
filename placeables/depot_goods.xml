@@ -181,6 +181,7 @@
         <triggerMarker node="playerTriggerMarker" filename="$data/shared/assets/marker/markerIconWrench.i3d" adjustToGround="true"/>
         <triggerMarker node="unloadTriggerMarker" filename="$data/shared/assets/marker/markerIconUnload.i3d" adjustToGround="true"/>
         <triggerMarker node="loadMarker" filename="$data/shared/assets/marker/markerIconLoad.i3d" adjustToGround="true"/>
+        <triggerMarker node="collectMarker" filename="$data/shared/assets/marker/markerIconExclamationMark.i3d"/>
     </triggerMarkers>
 
     <productionPoint>
@@ -662,6 +663,7 @@
         <i3dMapping id="loadMarker" node="0>8|0"/>
         <i3dMapping id="warningStripes" node="0>16"/>
         <i3dMapping id="stock" node="0>11"/>
+        <i3dMapping id="collectMarker" node="0>17"/>
         <i3dMapping id="wallLightFrontLeft" node="0>6|3"/>
         <i3dMapping id="wallLightFrontRight" node="0>6|4"/>
         <i3dMapping id="wallLightBackLeft" node="0>6|1"/>

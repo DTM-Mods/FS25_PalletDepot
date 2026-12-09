@@ -303,6 +303,7 @@
         <Shape name="lod2" shapeId="24" clipDistance="600" nodeId="231" castsShadows="true" receiveShadows="true" materialIds="5,6,7,8,2,3,9"/>
       </TransformGroup>
       <Shape name="warningStripes" shapeId="25" clipDistance="200" nodeId="232" castsShadows="true" receiveShadows="true" nonRenderable="true" terrainDecal="true" materialIds="10"/>
+      <TransformGroup name="collectMarker" translation="14.25 0.25 4.7" nodeId="233"/>
     </TransformGroup>
   </Scene>
 

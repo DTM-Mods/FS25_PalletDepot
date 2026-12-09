@@ -1,13 +1,18 @@
 -- Logistics Hub: collect lost pallets (docs/specs/collect.md).
 --
--- A control panel inside each hub (the game's Hörmann panel, loaded by the placeable XML as a dynamically loaded
--- part) collects the farm's loose pallets from anywhere on the map into that hub's storage: pallets that fell off a
--- truck or were left somewhere. The pallet goes whole or not at all, and pallets still held by a vehicle stay.
+-- A floating "!" marker inside each hub (over the pallet stack by the workbench) collects the farm's loose pallets
+-- from anywhere on the map into that hub's storage: pallets that fell off a truck or were left somewhere. The
+-- pallet goes whole or not at all, and pallets still held by a vehicle stay. The game's Hörmann control panel stands
+-- in the corner as decoration.
 
 PalletDepotCollect = {}
 PalletDepotCollect.PANEL = {13.9, 0.05, 6.4}    -- in the building's root, the same as the placeable XML's panel
-PalletDepotCollect.REACH = 2.0                  -- meters from the panel, along the ground
+PalletDepotCollect.MARKER = {14.25, 0.25, 4.7}  -- the "!" marker's node, the same as tools/layout.py COLLECT_MARKER_POS
+PalletDepotCollect.REACH = 1.5                  -- meters from the marker, along the ground
+PalletDepotCollect.CHECK_INTERVAL = 250         -- ms between range checks
+PalletDepotCollect.DEBOUNCE = 600               -- ms: one key press runs one collection
 PalletDepotCollect.activatables = {}            -- production point -> its prompt
+PalletDepotCollect.timer = 0
 
 local function text(key)
     return g_i18n:getText(key)
@@ -121,7 +126,9 @@ function PalletDepotCollect.showResult(productionPoint, collected, liters, left)
     end
 end
 
--- --- the prompt at the panel (players' games) -------------------------------------------------------------
+-- --- the prompt at the marker (players' games) ------------------------------------------------------------
+-- Like the game's own prompts, it is in the activatable system only while the player is at the marker: a range
+-- check every CHECK_INTERVAL adds it when the player comes within REACH and takes it out again when they leave.
 
 PalletDepotCollectActivatable = {}
 local PalletDepotCollectActivatable_mt = Class(PalletDepotCollectActivatable)
@@ -130,43 +137,135 @@ function PalletDepotCollectActivatable.new(productionPoint)
     local self = setmetatable({}, PalletDepotCollectActivatable_mt)
     self.productionPoint = productionPoint
     self.activateText = text("pdo_collectAction")
+    self.inRange = false
     return self
 end
 
-function PalletDepotCollectActivatable:getDistance(x, y, z)
+-- the local player's position on foot; nil without a player or in a vehicle
+local function playerPosition()
+    local player = g_localPlayer
+    if player == nil then
+        return nil
+    end
+    if player.getIsInVehicle ~= nil then
+        if player:getIsInVehicle() then
+            return nil
+        end
+    elseif player.getCurrentVehicle ~= nil and player:getCurrentVehicle() ~= nil then
+        return nil
+    end
+    if player.getPosition ~= nil then
+        local x, y, z = player:getPosition()
+        if x ~= nil then
+            return x, y, z
+        end
+    end
+    if player.rootNode ~= nil then
+        return getWorldTranslation(player.rootNode)
+    end
+    return nil
+end
+
+function PalletDepotCollectActivatable:getMarkerPosition()
     local placeable = self.productionPoint.owningPlaceable
     if placeable == nil or placeable.rootNode == nil then
+        return nil
+    end
+    local m = PalletDepotCollect.MARKER
+    return localToWorld(placeable.rootNode, m[1], m[2], m[3])
+end
+
+-- along the ground, from the marker
+function PalletDepotCollectActivatable:getDistance(x, y, z)
+    local mx, _, mz = self:getMarkerPosition()
+    if mx == nil then
         return math.huge
     end
-    local panel = PalletDepotCollect.PANEL
-    local px, _, pz = localToWorld(placeable.rootNode, panel[1], panel[2], panel[3])
-    return math.sqrt((x - px) ^ 2 + (z - pz) ^ 2)
+    return math.sqrt((x - mx) ^ 2 + (z - mz) ^ 2)
+end
+
+-- the player may use it: on foot, the hub's farm, allowed to manage that farm's productions
+function PalletDepotCollectActivatable:getIsAllowed()
+    local mission = g_currentMission
+    return mission:getFarmId() == self.productionPoint:getOwnerFarmId() and mission:getHasPlayerPermission("manageProductions")
 end
 
 function PalletDepotCollectActivatable:getIsActivatable()
-    local player = g_localPlayer
-    if player == nil or player.rootNode == nil or player:getCurrentVehicle() ~= nil then
-        return false
-    end
-    local mission = g_currentMission
-    if mission:getFarmId() ~= self.productionPoint:getOwnerFarmId() or not mission:getHasPlayerPermission("manageProductions") then
-        return false
-    end
-    return self:getDistance(getWorldTranslation(player.rootNode)) <= PalletDepotCollect.REACH
+    return playerPosition() ~= nil and self:getIsAllowed()
 end
 
+-- whether the prompt should be in the activatable system now
+function PalletDepotCollectActivatable:getIsInRange()
+    local x, y, z = playerPosition()
+    return x ~= nil and self:getIsAllowed() and self:getDistance(x, y, z) <= PalletDepotCollect.REACH
+end
+
+-- the key, registered like the game's barn doors (AnimatedObjectActivatable) on ACTIVATE_OBJECT
+function PalletDepotCollectActivatable:registerCustomInput(inputContext)
+    local _
+    _, self.actionEventId = g_inputBinding:registerActionEvent(InputAction.ACTIVATE_OBJECT, self, self.onInput, false, true, false, true)
+    if self.actionEventId ~= nil then
+        g_inputBinding:setActionEventTextPriority(self.actionEventId, GS_PRIO_VERY_HIGH)
+        g_inputBinding:setActionEventTextVisibility(self.actionEventId, true)
+        g_inputBinding:setActionEventText(self.actionEventId, self.activateText)
+    end
+end
+
+function PalletDepotCollectActivatable:removeCustomInput(inputContext)
+    g_inputBinding:removeActionEventsByTarget(self)
+    self.actionEventId = nil
+end
+
+function PalletDepotCollectActivatable:onInput()
+    self:run()
+end
+
+-- the game can deliver one press twice (own key and the prompt's key): one collection per press
 function PalletDepotCollectActivatable:run()
+    local now = g_time or 0
+    if self.lastRun ~= nil and now - self.lastRun < PalletDepotCollect.DEBOUNCE then
+        return
+    end
+    self.lastRun = now
     PalletDepotCollect.request(self.productionPoint)
 end
+
+function PalletDepotCollect.setInRange(activatable, inRange)
+    if activatable.inRange == inRange then
+        return
+    end
+    activatable.inRange = inRange
+    local system = g_currentMission.activatableObjectsSystem
+    if inRange then
+        system:addActivatable(activatable)
+    else
+        system:removeActivatable(activatable)
+    end
+end
+
+function PalletDepotCollect.checkRange()
+    for _, activatable in pairs(PalletDepotCollect.activatables) do
+        PalletDepotCollect.setInRange(activatable, activatable:getIsInRange())
+    end
+end
+
+function PalletDepotCollect:update(dt)
+    PalletDepotCollect.timer = PalletDepotCollect.timer + dt
+    if PalletDepotCollect.timer < PalletDepotCollect.CHECK_INTERVAL then
+        return
+    end
+    PalletDepotCollect.timer = 0
+    PalletDepotCollect.checkRange()
+end
+
+addModEventListener(PalletDepotCollect)
 
 function PalletDepotCollect.load(productionPoint, superFunc, ...)
     local success = superFunc(productionPoint, ...)
     local system = g_currentMission ~= nil and g_currentMission.activatableObjectsSystem or nil
     if success and g_client ~= nil and system ~= nil and PalletDepot.isDepot(productionPoint)
         and PalletDepotCollect.activatables[productionPoint] == nil then
-        local activatable = PalletDepotCollectActivatable.new(productionPoint)
-        PalletDepotCollect.activatables[productionPoint] = activatable
-        system:addActivatable(activatable)
+        PalletDepotCollect.activatables[productionPoint] = PalletDepotCollectActivatable.new(productionPoint)
     end
     return success
 end
@@ -176,7 +275,7 @@ if ProductionPoint.delete ~= nil then
     ProductionPoint.delete = Utils.prependedFunction(ProductionPoint.delete, function(productionPoint)
         local activatable = PalletDepotCollect.activatables[productionPoint]
         if activatable ~= nil then
-            g_currentMission.activatableObjectsSystem:removeActivatable(activatable)
+            PalletDepotCollect.setInRange(activatable, false)
             PalletDepotCollect.activatables[productionPoint] = nil
         end
     end)

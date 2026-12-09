@@ -1288,6 +1288,7 @@ def build_functions(root):
     trigger("playerTrigger", pp, (0.0, L.PLAYER_TRIGGER_SIZE[1] / 2, 0.0), L.PLAYER_TRIGGER_SIZE,
             COL_PLAYER_TRIGGER)
     node("playerTriggerMarker", pp, (0.0, 1.0, 0.0))
+    node("collectMarker", root, L.COLLECT_MARKER_POS)                    # Collect lost pallets "!" marker
 
     # selling station on the front pad: exact-fill root (mostly below ground) and a grid of
     # real-size pallet trigger boxes; never scaled

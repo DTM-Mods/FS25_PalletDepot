@@ -34,7 +34,7 @@ MAPPED = ["palletDepot", "clearAreaStart01", "clearAreaWidth01", "clearAreaHeigh
           "indoorAreaHeight01", "testAreaStart01", "testAreaEnd01", "tipOcclusionUpdateAreaStart01",
           "tipOcclusionUpdateAreaEnd01", "infoTrigger", "playerTrigger", "playerTriggerMarker", "sellingStation",
           "unloadTrigger", "unloadTriggerMarker", "unloadAINode", "palletSpawner", "loadMarker",
-          "warningStripes", "stock"] + [name for name, _, _ in L.WALL_LIGHTS]
+          "warningStripes", "stock", "collectMarker"] + [name for name, _, _ in L.WALL_LIGHTS]
 
 
 def door_nodes():
@@ -229,6 +229,7 @@ def placeable(item, lines, mappings):
         <triggerMarker node="playerTriggerMarker" filename="$data/shared/assets/marker/markerIconWrench.i3d" adjustToGround="true"/>
         <triggerMarker node="unloadTriggerMarker" filename="$data/shared/assets/marker/markerIconUnload.i3d" adjustToGround="true"/>
         <triggerMarker node="loadMarker" filename="$data/shared/assets/marker/markerIconLoad.i3d" adjustToGround="true"/>
+        <triggerMarker node="collectMarker" filename="%(collectIcon)s"/>
     </triggerMarkers>
 
     <productionPoint>
@@ -260,7 +261,7 @@ def placeable(item, lines, mappings):
                               for l in lines),
            spawnPlaces="".join('                <spawnPlace startNode="%s" endNode="%s"/>\n' % p for p in spawn_places()),
            station=SELLING_STATION, fillTypes=fill_types, triggers=triggers, mappings=i3d_mappings,
-           autodrive=autodrive(), doors=animated_doors(), panel=L.CONTROL_PANEL,
+           autodrive=autodrive(), doors=animated_doors(), panel=L.CONTROL_PANEL, collectIcon=L.COLLECT_MARKER_ICON,
            panelPos=" ".join("%g" % v for v in L.CONTROL_PANEL_POS), panelRot=L.CONTROL_PANEL_ROT_Y)
 
 
